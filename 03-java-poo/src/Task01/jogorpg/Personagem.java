@@ -36,7 +36,7 @@ public class Personagem {
     }
 
     public int atacar() {
-        return 10;
+        return nivel * 10;
     }
 
     //Retorna true se a vida do personagem for maior que zero
