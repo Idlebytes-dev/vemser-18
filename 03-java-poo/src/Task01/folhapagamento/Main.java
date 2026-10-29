@@ -27,8 +27,6 @@ public class Main {
         int quantidadePortas = sc.nextInt();
         sc.nextLine();
 
-
-        //TODO: Fix input buffer bug
         System.out.println("Digite se o carro tem ar condicionado (s/n): ");
         String resposta = sc.nextLine();
 
@@ -67,11 +65,11 @@ public class Main {
 
         System.out.println("Cadastro realizado com sucesso!");
 
-        double impostoCarro = carro.calcularImposto();
-        double impostoCaminhao = caminhao.calcularImposto();
-
-        System.out.println("Imposto do carro: " + impostoCarro);
-        System.out.println("Imposto do caminhao: " + impostoCaminhao);
+        Veiculo[] veiculos = {carro, caminhao};
+        for (Veiculo veiculo : veiculos) {
+            System.out.println("Modelo: " + veiculo.getModelo());
+            System.out.println("Imposto: " + veiculo.calcularImposto());
+        }
 
     }
 }
