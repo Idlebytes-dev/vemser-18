@@ -17,11 +17,6 @@ public class ContaCorrente extends ContaBancaria{
 
     @Override
     public void sacar(double valor) {
-        if (valor > 0 && getSaldo() - valor >= limiteChequeEspecial){
-            super.sacar(valor);
-        }
-        else {
-            System.out.println("Saldo insuficiente!");
-        }
+        super.sacar(valor, limiteChequeEspecial);
     }
 }
