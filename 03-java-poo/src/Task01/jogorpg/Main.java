@@ -8,17 +8,28 @@ public class Main {
 
         System.out.println("=== Combate RPG ===");
 
-        int dano = guerreiro.atacar();
-        mago.receberDano(dano);
-        System.out.println("Guerreiro atacou o mago com " + dano + " de dano.");
+        for (int rodada = 1; rodada <= 3; rodada++) {
+            System.out.println("Rodada " + rodada);
 
-        dano = mago.ataqueEspecial();
-        arqueiro.receberDano(dano);
-        System.out.println("Mago atacou o arqueiro com " + dano + " de dano.");
+            if (guerreiro.getVida() > 0 && mago.getVida() > 0) {
+                int dano = guerreiro.atacar();
+                mago.receberDano(dano);
+                System.out.println("Guerreiro atacou o mago com " + dano + " de dano.");
+            }
 
-        dano = arqueiro.atacar();
-        guerreiro.receberDano(dano);
-        System.out.println("Arqueiro atacou o guerreiro com " + dano + " de dano.");
+            if (mago.getVida() > 0 && arqueiro.getVida() > 0) {
+                int dano = mago.ataqueEspecial();
+                arqueiro.receberDano(dano);
+                System.out.println("Mago atacou o arqueiro com " + dano + " de dano.");
+                System.out.println("Mana restante do mago: " + mago.getMana());
+            }
+
+            if (arqueiro.getVida() > 0 && guerreiro.getVida() > 0) {
+                int dano = arqueiro.atacar();
+                guerreiro.receberDano(dano);
+                System.out.println("Arqueiro atacou o guerreiro com " + dano + " de dano.");
+            }
+        }
 
         Personagem[] personagens = {guerreiro, mago, arqueiro};
         for (Personagem personagem : personagens) {
