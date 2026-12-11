@@ -213,9 +213,9 @@ if (formulario) {
     }
   });
 
-  // Depois do primeiro erro, confere de novo a cada correcao.
-  // Antes disso nao interrompe quem ainda esta digitando.
-  formulario.addEventListener("change", (evento) => {
+  // Depois do primeiro erro, confere de novo a cada tecla.
+  // Com "change", a mensagem sumia no meio do clique seguinte, a pagina subia e o clique se perdia.
+  formulario.addEventListener("input", (evento) => {
     const nome = evento.target.name;
     const temErro = document.getElementById(`erro-${nome}`)?.textContent;
     if (temErro) validarCampo(nome);
