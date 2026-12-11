@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300">
+  <rect width="1200" height="300" fill="#e3f2e9"/>
+  <!-- setas entre as etapas -->
+  <g fill="none" stroke="#0b5a75" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M276 150h44m-18-18 18 18-18 18"/><path d="M578 150h44m-18-18 18 18-18 18"/><path d="M880 150h44m-18-18 18 18-18 18"/>
+  </g>
+  <g fill="#fff" stroke="#0b5a75" stroke-width="6"><circle cx="148" cy="150" r="104"/><circle cx="449" cy="150" r="104"/><circle cx="751" cy="150" r="104"/><circle cx="1052" cy="150" r="104"/></g>
+  <!-- 1. pedido medico -->
+  <g transform="translate(148 150)"><rect x="-44" y="-54" width="88" height="112" rx="10" fill="#0b5a75"/><rect x="-34" y="-42" width="68" height="90" rx="4" fill="#fff"/><rect x="-20" y="-64" width="40" height="20" rx="7" fill="#0b2f3d"/><path d="M-7-32H7v12H19v14H7v12H-7V-6H-19v-14H-7z" fill="#a81c48"/><path d="M-22 20h44M-22 35h28" stroke="#6b8085" stroke-width="7" stroke-linecap="round"/></g>
+  <!-- 2. foto do pedido pelo celular -->
+  <g transform="translate(449 150)"><rect x="-38" y="-66" width="76" height="132" rx="14" fill="#0b2f3d"/><rect x="-30" y="-50" width="60" height="98" rx="4" fill="#cfe8f2"/><circle cy="57" r="5" fill="#fff"/><path d="M0 26V-26m-19 19 19-19 19 19" fill="none" stroke="#0b5a75" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <!-- 3. analise do pedido -->
+  <g transform="translate(751 150)"><path d="M-48-58h52l28 28v88h-80z" fill="#cfe8f2"/><path d="M4-58v28h28z" fill="#0b5a75"/><path d="M-32-22h30M-32 0h22M-32 22h16" stroke="#0b5a75" stroke-width="7" stroke-linecap="round"/><circle cx="22" cy="18" r="30" fill="#fff" stroke="#0b2f3d" stroke-width="9"/><path d="M45 41l22 22" stroke="#0b2f3d" stroke-width="13" stroke-linecap="round"/></g>
+  <!-- 4. guia autorizada -->
+  <g transform="translate(1052 150)"><rect x="-62" y="-42" width="124" height="84" rx="10" fill="#0b5a75"/><path d="M-62-32 0 14l62-46" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/><circle cx="50" cy="40" r="33" fill="#1f6b45" stroke="#fff" stroke-width="6"/><path d="M35 41l11 11 20-22" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>

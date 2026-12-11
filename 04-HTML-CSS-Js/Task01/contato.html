@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cotação e atendimento | Aroeira Saúde</title>
+    <meta name="description" content="Peça uma cotação de plano de saúde ou fale com o atendimento ao beneficiário." />
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+
+    <!-- Fonte Atkinson Hyperlegible Next: criada para leitores com baixa visao -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400..800&amp;display=swap"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/script.js" defer></script>
+  </head>
+  <body>
+    <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
+
+    <header class="cabecalho">
+      <div class="barra-topo">
+        <div class="container barra-topo-itens">
+          <a href="tel:192" class="link-emergencia">Emergência: ligue 192 (SAMU)</a>
+
+          <!-- Barra de acessibilidade -->
+          <div class="barra-acessibilidade" role="group" aria-label="Acessibilidade">
+            <button type="button" id="btn-diminuir-fonte" aria-label="A- Diminuir o texto">A-</button>
+            <button type="button" id="btn-aumentar-fonte" aria-label="A+ Aumentar o texto">A+</button>
+            <button type="button" id="btn-contraste" aria-pressed="false">Alto contraste</button>
+          </div>
+          <!-- Aqui o JavaScript escreve avisos que so o leitor de tela anuncia -->
+          <p id="status-acessibilidade" class="somente-leitor" role="status"></p>
+        </div>
+      </div>
+
+      <nav class="container menu" aria-label="Menu principal">
+        <!-- alt vazio: o nome da marca ja esta escrito ao lado, e o leitor de tela o leria duas vezes -->
+        <a href="index.html" class="logo">
+          <img src="img/logo.svg" alt="" width="48" height="48" />
+          Aroeira Saúde
+        </a>
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="planos.html">Planos e coberturas</a></li>
+          <li><a href="contato.html" aria-current="page">Cotação e atendimento</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="conteudo-principal" tabindex="-1">
+      <div class="abertura">
+        <div class="container">
+          <h1>Cotação e atendimento</h1>
+          <p class="destaque">
+            Peça uma proposta ou resolva algo do seu plano. Respondemos em até
+            2 dias úteis.
+          </p>
+          <p class="aviso-urgencia">
+            <strong>Este formulário não atende emergências.</strong> Em risco de
+            vida, <a href="tel:192">ligue 192 (SAMU)</a>.
+          </p>
+        </div>
+      </div>
+
+      <section id="formulario" class="container secao" aria-labelledby="titulo-form">
+        <h2 id="titulo-form">Envie seu pedido</h2>
+        <p>Preencha todos os campos, menos os marcados como opcionais.</p>
+
+        <!-- Preenchidos pelo JavaScript depois do envio -->
+        <div id="resumo-erros" class="resumo-erros" tabindex="-1" hidden></div>
+        <div id="confirmacao" class="confirmacao" tabindex="-1" hidden></div>
+
+        <form id="form-contato" method="post" aria-labelledby="titulo-form">
+          <!-- O "required" nativo ja basta nos campos comuns. O aria-required fica so nos
+               grupos de radio, porque o fieldset nao tem um atributo HTML equivalente. -->
+          <fieldset role="radiogroup" aria-required="true" aria-describedby="erro-tipo">
+            <legend>Do que você precisa?</legend>
+            <p class="erro" id="erro-tipo"></p>
+            <label class="opcao" for="tipo-cotacao">
+              <input type="radio" id="tipo-cotacao" name="tipo" value="cotacao" required />
+              Quero contratar um plano
+            </label>
+            <label class="opcao" for="tipo-atendimento">
+              <input type="radio" id="tipo-atendimento" name="tipo" value="atendimento" required />
+              Já tenho o plano e preciso de atendimento
+            </label>
+          </fieldset>
+
+          <fieldset role="radiogroup" aria-required="true" aria-describedby="erro-plano">
+            <legend>Modalidade do plano</legend>
+            <p class="erro" id="erro-plano"></p>
+            <label class="opcao" for="plano-individual">
+              <input type="radio" id="plano-individual" name="plano" value="individual" required />
+              Individual
+            </label>
+            <label class="opcao" for="plano-familiar">
+              <input type="radio" id="plano-familiar" name="plano" value="familiar" required />
+              Familiar
+            </label>
+            <label class="opcao" for="plano-empresarial">
+              <input type="radio" id="plano-empresarial" name="plano" value="empresarial" required />
+              Empresarial
+            </label>
+            <label class="opcao" for="plano-nao-sei">
+              <input type="radio" id="plano-nao-sei" name="plano" value="nao-sei" required />
+              Ainda não sei
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Seus dados</legend>
+
+            <div class="campo">
+              <label for="nome">Nome completo</label>
+              <p class="dica" id="dica-nome">Como está no seu documento.</p>
+              <input
+                type="text"
+                id="nome"
+                name="nome"
+                autocomplete="name"
+                minlength="3"
+                required
+                aria-describedby="dica-nome erro-nome"
+              />
+              <p class="erro" id="erro-nome"></p>
+            </div>
+
+            <div class="campo">
+              <label for="email">E-mail</label>
+              <p class="dica" id="dica-email">Exemplo: nome@exemplo.com</p>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                autocomplete="email"
+                inputmode="email"
+                required
+                aria-describedby="dica-email erro-email"
+              />
+              <p class="erro" id="erro-email"></p>
+            </div>
+
+            <div class="campo">
+              <label for="telefone">Telefone com DDD</label>
+              <p class="dica" id="dica-telefone">Exemplo: (51) 99999-1234</p>
+              <input
+                type="tel"
+                id="telefone"
+                name="telefone"
+                autocomplete="tel"
+                inputmode="tel"
+                pattern="(\+55 ?)?\(?[0-9]{2}\)? ?[0-9]{4,5}[ \-]?[0-9]{4}"
+                required
+                aria-describedby="dica-telefone erro-telefone"
+              />
+              <p class="erro" id="erro-telefone"></p>
+            </div>
+
+            <div class="campo">
+              <label for="nascimento">Data de nascimento</label>
+              <p class="dica" id="dica-nascimento">Usamos sua idade para calcular o preço.</p>
+              <input
+                type="date"
+                id="nascimento"
+                name="nascimento"
+                autocomplete="bday"
+                min="1900-01-01"
+                required
+                aria-describedby="dica-nascimento erro-nascimento"
+              />
+              <p class="erro" id="erro-nascimento"></p>
+            </div>
+
+            <div class="campo">
+              <label for="carteirinha">Número da carteirinha (opcional)</label>
+              <p class="dica" id="dica-carteirinha">Só para quem já tem o plano. São 8 números.</p>
+              <input
+                type="text"
+                id="carteirinha"
+                name="carteirinha"
+                autocomplete="off"
+                inputmode="numeric"
+                pattern="[0-9]{8}"
+                aria-describedby="dica-carteirinha erro-carteirinha"
+              />
+              <p class="erro" id="erro-carteirinha"></p>
+            </div>
+
+            <div class="campo campo-largo">
+              <label for="mensagem">Mensagem (opcional)</label>
+              <p class="dica" id="dica-mensagem">
+                Conte como podemos ajudar. Não escreva senhas nem resultados de exames.
+              </p>
+              <textarea id="mensagem" name="mensagem" rows="4" maxlength="500" aria-describedby="dica-mensagem"></textarea>
+            </div>
+          </fieldset>
+
+          <div>
+            <label class="opcao" for="consentimento">
+              <input type="checkbox" id="consentimento" name="consentimento" required aria-describedby="erro-consentimento" />
+              Aceito que a Aroeira use estes dados para responder ao meu pedido
+            </label>
+            <p class="erro" id="erro-consentimento"></p>
+          </div>
+
+          <button type="submit" class="botao">Enviar pedido</button>
+        </form>
+      </section>
+
+      <section id="guias" class="faixa" aria-labelledby="titulo-guias">
+        <div class="container secao">
+          <h2 id="titulo-guias">Como pedir autorização de exame</h2>
+          <!-- Imagem informativa: o alt descreve a sequencia e a lista abaixo traz os detalhes -->
+          <figure class="infografico">
+            <img
+              src="img/etapas-guia.svg"
+              alt="Infográfico com quatro etapas ligadas por setas: pedido médico, envio pelo celular, análise do pedido e guia autorizada por e-mail."
+              width="1200"
+              height="300"
+            />
+            <figcaption>Do pedido médico à guia em até 5 dias úteis.</figcaption>
+          </figure>
+          <ol class="grade passos">
+            <li><strong>Pegue o pedido.</strong> Peça ao médico o pedido do exame com data, assinatura e carimbo.</li>
+            <li><strong>Envie uma foto.</strong> Fotografe o pedido inteiro e mande para guias@aroeirasaude.example.</li>
+            <li><strong>Aguarde a análise.</strong> Nossa equipe confere o pedido e liga se faltar alguma informação.</li>
+            <li><strong>Receba a guia.</strong> Ela chega no seu e-mail. Apresente no laboratório com um documento.</li>
+          </ol>
+          <p>Em urgência, vá direto ao pronto-socorro. Você não precisa de guia.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      <div class="container">
+        <div class="grade">
+          <div>
+            <h2>Emergência e atendimento</h2>
+            <ul>
+              <li>SAMU, risco de vida: <a href="tel:192">192</a></li>
+              <li>Central 24 horas: <a href="tel:08000002424">0800 000 2424</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Ouvidoria</h2>
+            <ul>
+              <li>Telefone: <a href="tel:08000005050">0800 000 5050</a></li>
+              <li>E-mail: <a href="mailto:ouvidoria@aroeirasaude.example">ouvidoria@aroeirasaude.example</a></li>
+              <li>Respondemos em até 7 dias úteis.</li>
+            </ul>
+          </div>
+          <div>
+            <h2>Institucional</h2>
+            <p>
+              Aroeira Saúde é uma operadora fictícia, criada para um projeto de
+              estudo. Os preços e os contatos da operadora não são reais.
+            </p>
+          </div>
+        </div>
+        <p class="copyright">
+          <small>&copy; <span id="ano-atual">2026</span> Aroeira Saúde. Todos os direitos reservados.</small>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

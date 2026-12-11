@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aroeira Saúde: plano de saúde acessível</title>
+    <meta name="description" content="Plano de saúde com contrato em linguagem simples, atendimento em Libras e médico por vídeo 24 horas." />
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+
+    <!-- Fonte Atkinson Hyperlegible Next: criada para leitores com baixa visao -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400..800&amp;display=swap"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/script.js" defer></script>
+  </head>
+  <body>
+    <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
+
+    <header class="cabecalho">
+      <div class="barra-topo">
+        <div class="container barra-topo-itens">
+          <a href="tel:192" class="link-emergencia">Emergência: ligue 192 (SAMU)</a>
+
+          <!-- Barra de acessibilidade -->
+          <div class="barra-acessibilidade" role="group" aria-label="Acessibilidade">
+            <button type="button" id="btn-diminuir-fonte" aria-label="A- Diminuir o texto">A-</button>
+            <button type="button" id="btn-aumentar-fonte" aria-label="A+ Aumentar o texto">A+</button>
+            <button type="button" id="btn-contraste" aria-pressed="false">Alto contraste</button>
+          </div>
+          <!-- Aqui o JavaScript escreve avisos que so o leitor de tela anuncia -->
+          <p id="status-acessibilidade" class="somente-leitor" role="status"></p>
+        </div>
+      </div>
+
+      <nav class="container menu" aria-label="Menu principal">
+        <!-- alt vazio: o nome da marca ja esta escrito ao lado, e o leitor de tela o leria duas vezes -->
+        <a href="index.html" class="logo">
+          <img src="img/logo.svg" alt="" width="48" height="48" />
+          Aroeira Saúde
+        </a>
+        <ul>
+          <li><a href="index.html" aria-current="page">Início</a></li>
+          <li><a href="planos.html">Planos e coberturas</a></li>
+          <li><a href="contato.html">Cotação e atendimento</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="conteudo-principal" tabindex="-1">
+      <div class="abertura">
+        <div class="container grade">
+          <div>
+            <h1>Um plano de saúde fácil de entender e de usar</h1>
+            <p class="destaque">
+              A Aroeira explica cada cobertura em linguagem simples, atende em
+              Libras e tem médico por vídeo 24 horas por dia.
+            </p>
+            <p class="acoes">
+              <a href="contato.html#formulario" class="botao">Pedir cotação</a>
+              <a href="planos.html" class="botao botao-contorno">Comparar planos</a>
+            </p>
+          </div>
+
+          <div class="banner">
+            <figure>
+              <img
+                id="imagem-banner"
+                src="img/banner-atendimento.jpg"
+                alt="Médica de jaleco, com uma prancheta na mão, conversando com um paciente idoso em cadeira de rodas no consultório."
+                width="1200"
+                height="900"
+              />
+              <figcaption>Consultórios com acesso conferido para cadeira de rodas.</figcaption>
+            </figure>
+            <button type="button" id="btn-filtro-imagem" class="botao botao-contorno" aria-pressed="false">
+              Imagem em preto e branco
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <section class="container secao" aria-labelledby="titulo-atendimento">
+        <h2 id="titulo-atendimento">Precisa de atendimento agora?</h2>
+
+        <div class="grade atendimento">
+          <div class="painel-urgencia">
+            <h3>Risco de vida: ligue <span>192</span></h3>
+            <p>
+              O SAMU atende de graça, 24 horas, em todo o Brasil. Você não
+              precisa de autorização do plano.
+            </p>
+            <a href="tel:192" class="botao">Ligar para 192</a>
+          </div>
+
+          <div class="canais">
+            <div class="cartao">
+              <h3>Central 24 horas</h3>
+              <p>Orientação de saúde e consulta com médico por vídeo.</p>
+              <a href="tel:08000002424">Ligar para 0800 000 2424</a>
+            </div>
+            <div class="cartao">
+              <h3>Autorização de exames</h3>
+              <p>Quatro passos para enviar o pedido médico e receber a guia.</p>
+              <a href="contato.html#guias">Ver como pedir autorização</a>
+            </div>
+            <div class="cartao">
+              <h3>Atendimento em Libras</h3>
+              <p>Intérprete por vídeo na consulta ou na central, sem custo.</p>
+              <a href="contato.html#formulario">Pedir intérprete</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="container secao" aria-labelledby="titulo-diferenciais">
+        <h2 id="titulo-diferenciais">Por que escolher a Aroeira</h2>
+        <div class="grade">
+          <div class="cartao">
+            <h3>Contrato sem letra miúda</h3>
+            <p>
+              Prazos e limites aparecem antes do preço. Os termos difíceis
+              estão no nosso <a href="planos.html#glossario">glossário</a>.
+            </p>
+          </div>
+          <div class="cartao">
+            <h3>Rede com acesso conferido</h3>
+            <p>
+              Visitamos cada clínica e hospital para conferir rampas,
+              banheiros adaptados e sinalização em braille.
+            </p>
+          </div>
+          <div class="cartao">
+            <h3>Prevenção incluída</h3>
+            <p>
+              Check-up anual e grupos de apoio para quem tem diabetes ou
+              pressão alta, sem pagar a mais.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="container secao" aria-labelledby="titulo-cotacao">
+        <h2 id="titulo-cotacao">Quer saber quanto custa?</h2>
+        <p>Preencha um formulário curto. A proposta chega por e-mail em até 2 dias úteis.</p>
+        <p class="acoes"><a href="contato.html#formulario" class="botao">Pedir cotação</a></p>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      <div class="container">
+        <div class="grade">
+          <div>
+            <h2>Emergência e atendimento</h2>
+            <ul>
+              <li>SAMU, risco de vida: <a href="tel:192">192</a></li>
+              <li>Central 24 horas: <a href="tel:08000002424">0800 000 2424</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Ouvidoria</h2>
+            <ul>
+              <li>Telefone: <a href="tel:08000005050">0800 000 5050</a></li>
+              <li>E-mail: <a href="mailto:ouvidoria@aroeirasaude.example">ouvidoria@aroeirasaude.example</a></li>
+              <li>Respondemos em até 7 dias úteis.</li>
+            </ul>
+          </div>
+          <div>
+            <h2>Institucional</h2>
+            <p>
+              Aroeira Saúde é uma operadora fictícia, criada para um projeto de
+              estudo. Os preços e os contatos da operadora não são reais.
+            </p>
+          </div>
+        </div>
+        <p class="copyright">
+          <small>&copy; <span id="ano-atual">2026</span> Aroeira Saúde. Todos os direitos reservados.</small>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Planos e coberturas | Aroeira Saúde</title>
+    <meta name="description" content="Compare os planos Individual, Familiar e Empresarial, as coberturas e os prazos de carência." />
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+
+    <!-- Fonte Atkinson Hyperlegible Next: criada para leitores com baixa visao -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400..800&amp;display=swap"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/script.js" defer></script>
+  </head>
+  <body>
+    <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
+
+    <header class="cabecalho">
+      <div class="barra-topo">
+        <div class="container barra-topo-itens">
+          <a href="tel:192" class="link-emergencia">Emergência: ligue 192 (SAMU)</a>
+
+          <!-- Barra de acessibilidade -->
+          <div class="barra-acessibilidade" role="group" aria-label="Acessibilidade">
+            <button type="button" id="btn-diminuir-fonte" aria-label="A- Diminuir o texto">A-</button>
+            <button type="button" id="btn-aumentar-fonte" aria-label="A+ Aumentar o texto">A+</button>
+            <button type="button" id="btn-contraste" aria-pressed="false">Alto contraste</button>
+          </div>
+          <!-- Aqui o JavaScript escreve avisos que so o leitor de tela anuncia -->
+          <p id="status-acessibilidade" class="somente-leitor" role="status"></p>
+        </div>
+      </div>
+
+      <nav class="container menu" aria-label="Menu principal">
+        <!-- alt vazio: o nome da marca ja esta escrito ao lado, e o leitor de tela o leria duas vezes -->
+        <a href="index.html" class="logo">
+          <img src="img/logo.svg" alt="" width="48" height="48" />
+          Aroeira Saúde
+        </a>
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="planos.html" aria-current="page">Planos e coberturas</a></li>
+          <li><a href="contato.html">Cotação e atendimento</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="conteudo-principal" tabindex="-1">
+      <div class="abertura">
+        <div class="container">
+          <h1>Planos e coberturas</h1>
+          <p class="destaque">
+            Compare as três modalidades, veja quanto tempo esperar por cada
+            atendimento e entenda os termos do contrato.
+          </p>
+          <nav aria-label="Nesta página">
+            <ul class="indice">
+              <li><a href="#modalidades">Modalidades</a></li>
+              <li><a href="#coberturas">Coberturas</a></li>
+              <li><a href="#carencias">Carências</a></li>
+              <li><a href="#glossario">Glossário</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+
+      <section id="modalidades" class="container secao" aria-labelledby="titulo-modalidades">
+        <h2 id="titulo-modalidades">Escolha a modalidade</h2>
+        <!-- alt vazio nas fotos: sao decorativas, o titulo de cada plano ja diz tudo -->
+        <div class="grade">
+          <article class="plano">
+            <img src="img/plano-individual.jpg" alt="" width="900" height="500" />
+            <h3>Individual</h3>
+            <p>Para uma pessoa, contratado direto com a Aroeira.</p>
+            <p>A partir de <strong>R$ 289 por mês</strong></p>
+            <ul>
+              <li>Consultas, exames e cirurgias</li>
+              <li>Internação em enfermaria</li>
+              <li>Médico por vídeo 24 horas</li>
+            </ul>
+            <a href="contato.html?plano=individual#formulario" class="botao">Cotar plano Individual</a>
+          </article>
+          <article class="plano">
+            <img src="img/plano-familiar.jpg" alt="" width="900" height="500" />
+            <h3>Familiar</h3>
+            <p>Para você e até cinco dependentes no mesmo contrato.</p>
+            <p>A partir de <strong>R$ 239 por pessoa, por mês</strong></p>
+            <ul>
+              <li>Tudo do plano Individual</li>
+              <li>Internação em apartamento</li>
+              <li>Gestação e parto</li>
+            </ul>
+            <a href="contato.html?plano=familiar#formulario" class="botao">Cotar plano Familiar</a>
+          </article>
+          <article class="plano">
+            <img src="img/plano-empresarial.jpg" alt="" width="900" height="500" />
+            <h3>Empresarial</h3>
+            <p>Para empresas a partir de duas pessoas.</p>
+            <p>A partir de <strong>R$ 198 por pessoa, por mês</strong></p>
+            <ul>
+              <li>Tudo do plano Familiar</li>
+              <li>Dentista incluído</li>
+              <li>Sem carência a partir de 30 pessoas</li>
+            </ul>
+            <a href="contato.html?plano=empresarial#formulario" class="botao">Cotar plano Empresarial</a>
+          </article>
+        </div>
+      </section>
+
+      <section id="coberturas" class="faixa" aria-labelledby="titulo-coberturas">
+        <div class="container secao">
+          <h2 id="titulo-coberturas">O que cada plano cobre</h2>
+          <!-- tabindex="0": em tela pequena, quem usa teclado rola a tabela com as setas -->
+          <section class="tabela-rolavel" aria-labelledby="legenda-coberturas" tabindex="0">
+            <table>
+              <caption id="legenda-coberturas">Coberturas por modalidade</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Cobertura</th>
+                  <th scope="col">Individual</th>
+                  <th scope="col">Familiar</th>
+                  <th scope="col">Empresarial</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Consultas e exames</th>
+                  <td>Incluído</td>
+                  <td>Incluído</td>
+                  <td>Incluído</td>
+                </tr>
+                <tr>
+                  <th scope="row">Cirurgias</th>
+                  <td>Incluído</td>
+                  <td>Incluído</td>
+                  <td>Incluído</td>
+                </tr>
+                <tr>
+                  <th scope="row">Internação</th>
+                  <td>Enfermaria</td>
+                  <td>Apartamento</td>
+                  <td>Apartamento</td>
+                </tr>
+                <tr>
+                  <th scope="row">Gestação e parto</th>
+                  <td>Não incluído</td>
+                  <td>Incluído</td>
+                  <td>Incluído</td>
+                </tr>
+                <tr>
+                  <th scope="row">Dentista</th>
+                  <td>Não incluído</td>
+                  <td>Opcional</td>
+                  <td>Incluído</td>
+                </tr>
+                <tr>
+                  <th scope="row">Médico por vídeo 24 horas</th>
+                  <td>Incluído</td>
+                  <td>Incluído</td>
+                  <td>Incluído</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+        </div>
+      </section>
+
+      <section id="carencias" class="container secao" aria-labelledby="titulo-carencias">
+        <h2 id="titulo-carencias">Quanto tempo esperar</h2>
+        <p>
+          Carência é o tempo entre assinar o contrato e poder usar um
+          atendimento. Em urgências, a espera nunca passa de 24 horas.
+        </p>
+        <!-- tabindex="0": em tela pequena, quem usa teclado rola a tabela com as setas -->
+        <section class="tabela-rolavel" aria-labelledby="legenda-carencias" tabindex="0">
+          <table>
+            <caption id="legenda-carencias">Prazos de carência por tipo de contrato</caption>
+            <thead>
+              <tr>
+                <th scope="col">Atendimento</th>
+                <th scope="col">Individual e Familiar</th>
+                <th scope="col">Empresarial até 29 pessoas</th>
+                <th scope="col">Empresarial com 30 pessoas ou mais</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Urgência e emergência</th>
+                <td>24 horas</td>
+                <td>24 horas</td>
+                <td>Sem carência</td>
+              </tr>
+              <tr>
+                <th scope="row">Consultas e exames simples</th>
+                <td>30 dias</td>
+                <td>15 dias</td>
+                <td>Sem carência</td>
+              </tr>
+              <tr>
+                <th scope="row">Exames complexos, como tomografia</th>
+                <td>180 dias</td>
+                <td>90 dias</td>
+                <td>Sem carência</td>
+              </tr>
+              <tr>
+                <th scope="row">Internações e cirurgias</th>
+                <td>180 dias</td>
+                <td>180 dias</td>
+                <td>Sem carência</td>
+              </tr>
+              <tr>
+                <th scope="row">Parto</th>
+                <td>300 dias, só no Familiar</td>
+                <td>300 dias</td>
+                <td>Sem carência</td>
+              </tr>
+              <tr>
+                <th scope="row">Doenças que você já tinha</th>
+                <td>24 meses</td>
+                <td>24 meses</td>
+                <td>Sem carência</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+        <p class="nota">
+          No Empresarial com 30 pessoas ou mais, não há carência para quem pede
+          entrada em até 30 dias da assinatura do contrato ou da contratação na
+          empresa. Parto prematuro conta como urgência. Os prazos seguem os
+          limites da Lei 9.656/1998 e da Resolução Normativa 557/2022 da ANS,
+          a Agência Nacional de Saúde Suplementar.
+        </p>
+      </section>
+
+      <section id="glossario" class="faixa" aria-labelledby="titulo-glossario">
+        <div class="container secao">
+          <h2 id="titulo-glossario">Glossário</h2>
+          <p>Escolha um termo para abrir a explicação.</p>
+          <!-- details/summary: abre e fecha com teclado sem precisar de JavaScript nem ARIA -->
+          <details>
+            <summary>Carência</summary>
+            <p>
+              Tempo que você espera, depois de assinar o contrato, para usar um
+              atendimento. Exemplo: com carência de 30 dias para consultas, quem
+              assina no dia 1º de março pode se consultar a partir do dia 31.
+            </p>
+          </details>
+          <details>
+            <summary>Coparticipação</summary>
+            <p>
+              Valor que você paga a cada atendimento, além da mensalidade.
+              Exemplo: a mensalidade é menor, mas cada consulta custa mais R$ 30.
+            </p>
+          </details>
+          <details>
+            <summary>Sinistralidade</summary>
+            <p>
+              Comparação entre o que o plano gasta com atendimentos e o que
+              recebe de mensalidades. Exemplo: de cada R$ 100 recebidos, R$ 75
+              pagaram atendimentos. A sinistralidade é de 75%. Quando ela sobe
+              muito, o reajuste do plano empresarial pode subir também.
+            </p>
+          </details>
+          <details>
+            <summary>Cobertura parcial temporária</summary>
+            <p>
+              Regra para doenças que você já tinha antes de contratar. Por até
+              24 meses, o plano pode não cobrir cirurgias, UTI e exames
+              complexos ligados a essa doença. Consultas e exames simples
+              continuam cobertos.
+            </p>
+          </details>
+          <details>
+            <summary>Rede credenciada</summary>
+            <p>
+              Médicos, clínicas, laboratórios e hospitais que atendem pelo plano.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      <div class="container">
+        <div class="grade">
+          <div>
+            <h2>Emergência e atendimento</h2>
+            <ul>
+              <li>SAMU, risco de vida: <a href="tel:192">192</a></li>
+              <li>Central 24 horas: <a href="tel:08000002424">0800 000 2424</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Ouvidoria</h2>
+            <ul>
+              <li>Telefone: <a href="tel:08000005050">0800 000 5050</a></li>
+              <li>E-mail: <a href="mailto:ouvidoria@aroeirasaude.example">ouvidoria@aroeirasaude.example</a></li>
+              <li>Respondemos em até 7 dias úteis.</li>
+            </ul>
+          </div>
+          <div>
+            <h2>Institucional</h2>
+            <p>
+              Aroeira Saúde é uma operadora fictícia, criada para um projeto de
+              estudo. Os preços e os contatos da operadora não são reais.
+            </p>
+          </div>
+        </div>
+        <p class="copyright">
+          <small>&copy; <span id="ano-atual">2026</span> Aroeira Saúde. Todos os direitos reservados.</small>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

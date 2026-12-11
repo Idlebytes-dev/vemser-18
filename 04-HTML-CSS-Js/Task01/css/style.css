@@ -1,0 +1,605 @@
+/* Aroeira Saude: estilos das 3 paginas.
+   Azul = confianca, verde = bem-estar, off-white = clareza, vermelho = so urgencia e erro.
+   Os contrastes medidos estao no README. */
+
+:root {
+  --fundo: #f8fbf9;
+  --superficie: #fff;
+  --faixa: #e3f2e9;
+  --texto: #12292f;
+  --texto-suave: #3d5257;
+  --primaria: #0b5a75;
+  --primaria-hover: #073f53;
+  --sobre-cor: #fff;
+  --verde: #1f6b45;
+  --urgencia: #a81c48;
+  --escuro: #0b2f3d;
+  --link-no-escuro: #fff;
+  --borda-campo: #5d7378;
+  --linha: #c3d5cc;
+  --foco: #b45309;
+  --foco-no-escuro: #ffd166;
+  --folha: 3rem 0.5rem; /* cantos em formato de folha, como no logo */
+}
+
+/* Alto contraste: o JavaScript liga este atributo no <html>. Uma linha por cor. */
+[data-contraste="alto"] {
+  color-scheme: dark;
+  --fundo: #000; --superficie: #000; --faixa: #000; --escuro: #000; --sobre-cor: #000;
+  --texto: #fff; --texto-suave: #fff; --primaria-hover: #fff; --verde: #fff; --borda-campo: #fff; --linha: #fff;
+  --primaria: #ffeb3b; --urgencia: #ffeb3b; --link-no-escuro: #ffeb3b;
+  --foco: #00e5ff; --foco-no-escuro: #00e5ff;
+}
+
+/* ---------- Base ---------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  margin: 0;
+  background-color: var(--fundo);
+  color: var(--texto);
+  font: 1.125rem/1.6 "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  overflow-wrap: anywhere; /* palavra longa quebra em vez de vazar da tela */
+}
+
+main { flex: 1; }
+
+h1, h2, h3 {
+  margin: 0 0 0.75rem;
+  font-weight: 750;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+h1 {
+  max-width: 18ch;
+  font-size: clamp(2rem, 1.25rem + 3vw, 3.25rem);
+  letter-spacing: -0.015em;
+}
+
+h2 {
+  margin-bottom: 1.25rem;
+  font-size: clamp(1.625rem, 1.25rem + 1.5vw, 2.125rem);
+}
+
+h3 { font-size: 1.25rem; }
+p, li { max-width: 65ch; }
+p { margin: 0 0 1rem; }
+figure { margin: 0; }
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* com :where, qualquer classe troca a cor do link sem precisar repetir o :hover */
+:where(a) {
+  color: var(--primaria);
+  text-underline-offset: 0.2em;
+}
+
+:where(a:hover) {
+  color: var(--primaria-hover);
+  text-decoration-thickness: 0.15em;
+}
+
+/* ---------- Foco e leitor de tela ---------- */
+
+/* no botao do calendario o Chrome nao aplica :focus-visible, por isso o :focus-within */
+:focus-visible, input[type="date"]:focus-within {
+  outline: 3px solid var(--foco);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+:is(.barra-topo, .painel-urgencia, .rodape) :focus-visible { outline-color: var(--foco-no-escuro); }
+[data-contraste="alto"] .painel-urgencia :focus-visible { outline-color: #000; }
+[tabindex="-1"]:focus { outline: none; } /* recebem foco pelo script, nao pelo Tab */
+
+.skip-link {
+  position: absolute;
+  top: 1rem;
+  left: -9999px;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background-color: var(--superficie);
+  color: var(--primaria);
+  font-weight: 700;
+  &:focus { left: 1rem; }
+}
+
+/* some da tela, mas o leitor de tela continua lendo */
+.somente-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Pecas reaproveitadas ---------- */
+
+.container {
+  width: min(100% - 2rem, 70rem);
+  margin-inline: auto;
+}
+
+.secao { padding-block: 3.5rem; }
+.faixa, .abertura { background-color: var(--faixa); }
+.destaque, .dica, .nota, figcaption { color: var(--texto-suave); }
+
+/* colunas que quebram sozinhas: cada lugar so informa a largura minima em --coluna */
+.grade, fieldset {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--coluna, 17rem)), 1fr));
+  gap: 2rem;
+}
+
+.barra-topo-itens, .barra-acessibilidade, .menu, .menu ul, .indice, .acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.menu ul, .indice, .rodape ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.plano, .cartao, .tabela-rolavel, fieldset {
+  border: 1px solid var(--linha);
+  border-radius: 0.5rem;
+  background-color: var(--superficie);
+}
+
+/* alvo de toque de pelo menos 44px */
+button, .botao, .logo, .link-emergencia, :is(.menu ul, .indice, .canais) a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+button, .botao {
+  justify-content: center;
+  min-width: 44px;
+  padding: 0.5rem 1.25rem;
+  border: 2px solid var(--primaria);
+  border-radius: 0.5rem;
+  background-color: var(--primaria);
+  color: var(--sobre-cor);
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+button:hover, .botao:hover {
+  background-color: var(--primaria-hover);
+  border-color: var(--primaria-hover);
+  color: var(--sobre-cor);
+  text-decoration: underline;
+}
+
+.botao-contorno {
+  background-color: transparent;
+  color: var(--primaria);
+}
+
+.botao-contorno[aria-pressed="true"] {
+  background-color: var(--primaria);
+  color: var(--sobre-cor);
+}
+
+/* botao ligado: alem da cor, ganha um sinal de visto */
+button[aria-pressed="true"]::before {
+  content: "✓" / "";
+  margin-right: 0.4em;
+}
+
+.acoes {
+  gap: 1rem;
+  max-width: none;
+  margin-top: 1.5rem;
+}
+
+/* ---------- Cabecalho ---------- */
+
+.cabecalho { background-color: var(--superficie); }
+
+.barra-topo {
+  border-bottom: 1px solid var(--linha);
+  background-color: var(--escuro);
+  color: #fff;
+  font-size: 1rem;
+}
+
+.barra-topo-itens {
+  position: relative;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding-block: 0.5rem;
+}
+
+.link-emergencia {
+  color: var(--link-no-escuro);
+  font-weight: 700;
+}
+
+.barra-acessibilidade {
+  gap: 0.5rem;
+  & button {
+    padding: 0.25rem 0.75rem;
+    border-color: #fff;
+    background-color: transparent;
+    color: #fff;
+  }
+  & button:hover, & button[aria-pressed="true"] {
+    background-color: #fff;
+    color: var(--escuro);
+  }
+  /* A+ ou A- no limite: continua recebendo foco, mas avisa que nao faz nada */
+  & button[aria-disabled="true"] {
+    border-style: dashed;
+    cursor: not-allowed;
+  }
+}
+
+.menu {
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding-block: 0.75rem;
+  & ul { gap: 0.25rem 1.75rem; }
+  & ul a {
+    border-bottom: 4px solid transparent;
+    color: var(--texto);
+    font-weight: 600;
+    text-decoration: none;
+    &:hover { text-decoration: underline; }
+    &[aria-current="page"] {
+      border-bottom-color: var(--primaria);
+      color: var(--primaria);
+      font-weight: 750;
+    }
+  }
+}
+
+.logo {
+  gap: 0.75rem;
+  color: var(--texto);
+  font-size: 1.375rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+/* ---------- Abertura das paginas ---------- */
+
+.abertura {
+  padding-block: 3rem;
+  border-block: 1px solid var(--linha);
+  & .grade {
+    --coluna: 25rem;
+    gap: 2.5rem 4rem;
+    align-items: center;
+  }
+}
+
+.destaque {
+  max-width: 48ch;
+  font-size: 1.25rem;
+}
+
+.banner img { border-radius: var(--folha); }
+.banner .preto-e-branco { filter: grayscale(1) contrast(1.25); }
+figcaption { margin-block: 0.75rem; }
+
+/* ---------- Pagina inicial ---------- */
+
+.atendimento {
+  --coluna: 22rem;
+  gap: 2rem 3rem;
+}
+
+.painel-urgencia {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 2.5rem 2rem;
+  border-radius: var(--folha);
+  background-color: var(--urgencia);
+  color: var(--sobre-cor);
+  & h3 { font-size: 2rem; }
+  /* o numero e o que mais importa numa emergencia; o 35vw impede que ele vaze no celular */
+  & h3 span {
+    display: block;
+    font-size: min(8rem, 35vw);
+    font-weight: 800;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  & p, & .botao { font-size: 1.25rem; }
+  & .botao {
+    min-height: 56px;
+    padding-inline: 1.75rem;
+    border-color: var(--sobre-cor);
+    background-color: var(--sobre-cor);
+    color: var(--urgencia);
+  }
+}
+
+.cartao {
+  padding: 2.25rem 2rem 1.25rem;
+  border-radius: var(--folha);
+  background-color: var(--faixa);
+}
+
+/* os mesmos cartoes, mais compactos */
+.canais {
+  --folha: 2rem 0.5rem;
+  display: grid;
+  gap: 1rem;
+  & .cartao { padding: 1.25rem 1.5rem 0.75rem; }
+  & h3, & p { margin-bottom: 0.25rem; }
+}
+
+/* ---------- Pagina de planos ---------- */
+
+.indice { gap: 0.25rem 1.5rem; }
+
+.plano {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0 1.5rem 1.5rem;
+  border-radius: var(--folha);
+  overflow: hidden;
+  & img {
+    width: calc(100% + 3rem);
+    max-width: none;
+    margin: 0 -1.5rem 1.5rem;
+  }
+  & h3 { font-size: 1.5rem; }
+  & ul {
+    flex: 1; /* empurra o botao para baixo e alinha os tres cartoes */
+    margin: 0 0 1.5rem;
+    padding-left: 1.25rem;
+  }
+  & strong {
+    display: block;
+    font-size: 1.25rem;
+  }
+}
+
+.tabela-rolavel { overflow-x: auto; }
+
+table {
+  width: 100%;
+  min-width: 42rem;
+  border-collapse: collapse;
+}
+
+caption {
+  padding: 1rem;
+  font-weight: 700;
+  text-align: left;
+}
+
+th, td {
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--linha);
+  text-align: left;
+  vertical-align: top;
+}
+
+thead th {
+  background-color: var(--escuro);
+  color: #fff;
+}
+
+tbody th { font-weight: 600; }
+tbody tr:nth-child(even) { background-color: var(--fundo); }
+.nota { margin-top: 1rem; }
+
+/* Glossario: a linha do grid vai de 0fr a 1fr, e o texto desliza ate a altura dele.
+   O ::details-content e a parte do details que abre e fecha. */
+details {
+  border-top: 1px solid var(--linha);
+  transition: padding-bottom 0.3s ease;
+  &[open] { padding-bottom: 1rem; }
+  &:last-of-type { border-bottom: 1px solid var(--linha); }
+  &::details-content {
+    display: grid;
+    grid-template-rows: 0fr;
+    overflow: hidden;
+    transition: grid-template-rows 0.3s ease, content-visibility 0.3s allow-discrete;
+  }
+  &[open]::details-content { grid-template-rows: 1fr; }
+  & p {
+    min-height: 0;
+    margin: 0;
+    padding-inline: 0.75rem;
+    overflow: hidden;
+  }
+}
+
+summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 44px;
+  padding: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  &:hover {
+    color: var(--primaria);
+    text-decoration: underline;
+  }
+  &:focus-visible { outline-offset: -3px; } /* por fora, cobriria o texto aberto */
+  &::-webkit-details-marker { display: none; } /* triangulo padrao do Safari */
+  /* seta: duas bordas de um quadrado girado */
+  &::after {
+    content: "";
+    flex: none;
+    width: 0.6rem;
+    height: 0.6rem;
+    border: solid currentColor;
+    border-width: 0 3px 3px 0;
+    rotate: 45deg;
+    transition: rotate 0.3s ease;
+  }
+  [open] > &::after { rotate: 225deg; }
+}
+
+/* ---------- Pagina de contato ---------- */
+
+.aviso-urgencia {
+  margin: 1.5rem 0 0;
+  padding: 1rem 1.25rem;
+  border-left: 6px solid var(--urgencia);
+  background-color: var(--superficie);
+}
+
+form {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 52rem;
+  & > button { justify-self: start; }
+}
+
+fieldset {
+  --coluna: 18rem;
+  gap: 0.25rem 1.5rem;
+  min-width: 0;
+  margin: 0;
+  padding: 1rem 1.5rem 1.5rem;
+  & > .erro, & > .campo-largo { grid-column: 1 / -1; }
+}
+
+legend {
+  margin-left: -0.5rem;
+  padding-inline: 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 750;
+}
+
+input, textarea {
+  background-color: var(--superficie);
+  color: var(--texto);
+  font: inherit;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1rem;
+  & label { font-weight: 700; }
+  & input, & textarea {
+    width: 100%;
+    min-height: 44px;
+    margin-top: auto; /* alinha os campos lado a lado, com ou sem dica */
+    padding: 0.5rem 0.75rem;
+    border: 2px solid var(--borda-campo);
+    border-radius: 0.5rem;
+  }
+  & [aria-invalid="true"] { border: 3px solid var(--urgencia); }
+}
+
+.dica { margin: 0 0 0.25rem; }
+
+.opcao {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
+  cursor: pointer;
+  & input {
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin: 0;
+    accent-color: var(--primaria);
+  }
+}
+
+/* o erro aparece em texto, com icone e borda mais grossa: a cor e so reforco */
+.erro {
+  margin: 0.25rem 0 0;
+  color: var(--urgencia);
+  font-weight: 700;
+  &::before { content: "⚠ " / ""; }
+  &:empty { display: none; }
+}
+
+.resumo-erros, .confirmacao {
+  max-width: 52rem;
+  margin-bottom: 1.5rem;
+  padding: 1.25rem 1.5rem;
+  border: 3px solid var(--urgencia);
+  border-radius: 0.5rem;
+  background-color: var(--superficie);
+}
+
+.resumo-erros ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.resumo-erros a {
+  display: inline-block;
+  padding-block: 0.25rem;
+}
+
+.confirmacao {
+  border-color: var(--verde);
+  & p:last-child { margin-bottom: 0; }
+}
+
+.infografico img { border-radius: 1rem; }
+
+.passos {
+  --coluna: 13rem;
+  gap: 1rem 2.5rem;
+  padding-left: 1.5rem;
+  & li::marker { font-weight: 750; }
+}
+
+/* ---------- Rodape ---------- */
+
+.rodape {
+  padding-block: 3rem 1.5rem;
+  border-top: 1px solid var(--linha);
+  background-color: var(--escuro);
+  color: #fff;
+  & h2 { font-size: 1.25rem; }
+  & a {
+    display: inline-block;
+    padding-block: 0.5rem;
+    color: var(--link-no-escuro);
+  }
+}
+
+.copyright {
+  max-width: none;
+  margin: 2rem 0 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid #5d7378;
+}
+
+/* ---------- Movimento ---------- */
+
+/* respeita quem pediu menos movimento no sistema (labirintite, enxaqueca, epilepsia) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  *::details-content { transition-duration: 0.01ms !important; }
+}

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Marca da Aroeira Saude: quatro folhas formam a cruz da saude, com o fruto da aroeira no centro -->
+  <path fill="#0b5a75" d="M24 0h32a8 8 0 0 1 8 8v32a24 24 0 0 1-24 24H8a8 8 0 0 1-8-8V24A24 24 0 0 1 24 0z"/>
+  <g fill="#fff">
+    <path d="M32 27C24.500 22.500 24.500 12.500 32 7c7.500 5.500 7.500 15.500 0 20z"/>
+    <path transform="rotate(90 32 32)" d="M32 27C24.500 22.500 24.500 12.500 32 7c7.500 5.500 7.500 15.500 0 20z"/>
+    <path transform="rotate(180 32 32)" d="M32 27C24.500 22.500 24.500 12.500 32 7c7.500 5.500 7.500 15.500 0 20z"/>
+    <path transform="rotate(270 32 32)" d="M32 27C24.500 22.500 24.500 12.500 32 7c7.500 5.500 7.500 15.500 0 20z"/>
+  </g>
+  <circle cx="32" cy="32" r="4.500" fill="#ffc2d1"/>
+</svg>
