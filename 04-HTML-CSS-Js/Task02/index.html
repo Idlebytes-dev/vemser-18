@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore o pódio e os tempos de volta das corridas de Fórmula 1 de 2024.">
+    <title>F1 Race Explorer</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
+    <header class="site-header">
+      <div class="container header-content">
+        <a class="brand" href="#"><span class="brand-mark">F1</span> Race Explorer</a>
+        <nav class="nav-list" aria-label="Navegação principal">
+          <a href="#podio">Pódio</a>
+          <a href="#voltas">Tempos de volta</a>
+        </nav>
+        <button type="button" class="contrast-button" id="btn-contraste" aria-pressed="false">
+          <span class="contrast-icon" aria-hidden="true"></span>
+          Alto contraste
+        </button>
+      </div>
+    </header>
+
+    <main id="conteudo-principal" tabindex="-1">
+      <section class="hero" aria-labelledby="race-title">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="signal" aria-hidden="true"></span> Fórmula 1 · Temporada 2024</p>
+            <h1 id="race-title" tabindex="-1">GP de São Paulo</h1>
+            <p class="race-location" id="race-location">Interlagos · São Paulo, Brasil</p>
+            <time id="race-date" datetime="2024-11-03">3 de novembro de 2024</time>
+          </div>
+          <figure class="hero-visual">
+            <img src="img/race-hero.webp" alt="" width="1440" height="960" fetchpriority="high">
+            <figcaption>Imagem ilustrativa</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <div class="race-toolbar">
+        <div class="container toolbar-content">
+          <div class="race-field">
+            <label for="race-select">Corrida</label>
+            <select id="race-select" disabled>
+              <option value="sao-paulo">GP de São Paulo</option>
+            </select>
+          </div>
+          <div class="race-feedback">
+            <p class="status" id="race-status" role="status">Conectando à OpenF1…</p>
+            <button type="button" class="text-button" id="race-retry" hidden>Tentar novamente</button>
+          </div>
+        </div>
+      </div>
+
+      <section class="podium-section container" id="podio" aria-labelledby="podium-heading">
+        <div class="section-header">
+          <h2 id="podium-heading">Pódio da corrida</h2>
+          <a id="share-podium" class="share-button" target="_blank" rel="noopener noreferrer" hidden>
+            Compartilhar no WhatsApp <span aria-hidden="true">↗</span><span class="sr-only"> (abre em nova aba)</span>
+          </a>
+        </div>
+        <ol class="cards-grid" id="podium-cards" aria-busy="true" aria-label="Classificação do pódio" role="list"></ol>
+        <noscript><p>Ative o JavaScript para consultar o pódio e os tempos de volta.</p></noscript>
+      </section>
+
+      <section class="lap-section" id="voltas" aria-labelledby="laps-heading">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2 id="laps-heading" tabindex="-1">Tempos de volta</h2>
+              <p class="section-description" id="lap-driver">Selecione um piloto no pódio.</p>
+            </div>
+          </div>
+          <div class="lap-panel">
+            <p class="status" id="lap-status" role="status"></p>
+            <button type="button" class="text-button" id="lap-retry" hidden>Tentar novamente</button>
+            <div id="lap-data" aria-busy="false" hidden>
+              <dl class="lap-summary">
+                <div><dt>Volta mais rápida</dt><dd id="best-lap-time"></dd></div>
+                <div><dt>Volta</dt><dd id="best-lap-number"></dd></div>
+                <div><dt>Setor 1</dt><dd id="best-sector-1"></dd></div>
+                <div><dt>Setor 2</dt><dd id="best-sector-2"></dd></div>
+                <div><dt>Setor 3</dt><dd id="best-sector-3"></dd></div>
+              </dl>
+              <details class="lap-details" id="lap-details">
+                <summary>Ver tempos por volta</summary>
+                <div class="table-scroll" role="region" tabindex="0" aria-label="Tabela rolável de tempos de volta">
+                  <table>
+                    <caption class="sr-only">Tempos de volta e setores do piloto selecionado</caption>
+                    <thead>
+                      <tr><th scope="col">Volta</th><th scope="col">Tempo</th><th scope="col">Setor 1</th><th scope="col">Setor 2</th><th scope="col">Setor 3</th></tr>
+                    </thead>
+                    <tbody id="lap-rows"></tbody>
+                  </table>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-content">
+        <span>F1 Race Explorer · Projeto didático</span>
+        <span>Fontes: <a href="https://openf1.org/docs/">OpenF1</a> · Fórmula 1 (<a href="https://www.formula1.com/en/results/2024/races/1249/brazil/race-result">resultado</a>, <a href="https://www.formula1.com/en/results/2024/races/1249/brazil/fastest-laps">voltas rápidas</a>)</span>
+      </div>
+    </footer>
+
+    <template id="podium-card-template">
+      <li class="podium-card">
+        <div class="card-top">
+          <span class="card-position"></span>
+          <span class="card-code"></span>
+        </div>
+        <h3 class="driver-name"></h3>
+        <p class="driver-team"></p>
+        <div class="card-bottom">
+          <span class="driver-result"><span class="sr-only result-label"></span><span class="result-value"></span></span>
+          <button type="button" class="lap-button" aria-controls="lap-data" aria-pressed="false">Ver voltas <span aria-hidden="true">↘</span></button>
+        </div>
+      </li>
+    </template>
+  </body>
+</html>
