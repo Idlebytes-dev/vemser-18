@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ChapterNav } from "@/components/ChapterNav";
 import { CodeToggle } from "@/components/CodeToggle";
 import { transpilationExample } from "@/lib/codeExamples";
 
@@ -86,6 +87,8 @@ export default function TypeScriptPage() {
           </li>
         </ul>
       </section>
+
+      <ChapterNav currentHref="/typescript" />
     </article>
   );
 }
