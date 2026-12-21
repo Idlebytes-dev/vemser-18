@@ -33,6 +33,7 @@
   --book-middle: #fcd34d;
   --book-top: #0f766e;
   --book-symbol: #fafaf9;
+  --book-shade: rgba(4, 47, 46, 0.18);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -69,6 +70,7 @@
     --book-middle: #f59e0b;
     --book-top: #0d9488;
     --book-symbol: #041518;
+    --book-shade: rgba(4, 21, 24, 0.42);
   }
 }
 
@@ -105,6 +107,7 @@
   --book-middle: #f59e0b;
   --book-top: #0d9488;
   --book-symbol: #041518;
+  --book-shade: rgba(4, 21, 24, 0.42);
 }
 
 @theme inline {

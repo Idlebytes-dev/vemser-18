@@ -41,9 +41,24 @@ export function getResolvedTheme(): Theme {
 
 export function syncThemeFromStorage(): void {
   const stored = readStoredTheme();
-  if (stored) {
+  if (stored && document.documentElement.getAttribute("data-theme") !== stored) {
     document.documentElement.setAttribute("data-theme", stored);
+    window.dispatchEvent(new Event(PREFERENCES_EVENT));
   }
+}
+
+export function handleThemeStorageEvent(event: StorageEvent): boolean {
+  if (event.key !== THEME_STORAGE_KEY && event.key !== null) {
+    return false;
+  }
+
+  const next = isValidTheme(event.newValue) ? event.newValue : readStoredTheme();
+  if (next) {
+    document.documentElement.setAttribute("data-theme", next);
+  } else {
+    document.documentElement.removeAttribute("data-theme");
+  }
+  return true;
 }
 
 export function applyTheme(theme: Theme): void {

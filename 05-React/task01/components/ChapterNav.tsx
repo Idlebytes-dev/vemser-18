@@ -52,7 +52,7 @@ export function ChapterNav({ currentHref }: ChapterNavProps) {
         <span className="font-mono text-xs font-semibold text-accent uppercase">
           {previous.label}
         </span>{" "}
-        <span className="mt-1 inline-flex items-center gap-2 text-base font-bold text-ink group-hover:text-link-hover">
+        <span className="mt-1 inline-flex items-center gap-2 text-base font-bold text-ink group-hover:text-accent">
           <span aria-hidden="true">←</span> {previous.title}
         </span>
       </Link>
@@ -64,7 +64,7 @@ export function ChapterNav({ currentHref }: ChapterNavProps) {
         <span className="font-mono text-xs font-semibold text-accent uppercase">
           {next.label}
         </span>{" "}
-        <span className="mt-1 inline-flex items-center gap-2 text-base font-bold text-ink group-hover:text-link-hover">
+        <span className="mt-1 inline-flex items-center gap-2 text-base font-bold text-ink group-hover:text-accent">
           {next.title} <span aria-hidden="true">→</span>
         </span>
       </Link>

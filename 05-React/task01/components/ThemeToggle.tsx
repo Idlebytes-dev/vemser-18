@@ -4,6 +4,7 @@ import { useLayoutEffect, useSyncExternalStore } from "react";
 import {
   applyTheme,
   getResolvedTheme,
+  handleThemeStorageEvent,
   PREFERENCES_EVENT,
   syncThemeFromStorage,
   type Theme,
@@ -11,14 +12,19 @@ import {
 
 function subscribe(onStoreChange: () => void) {
   const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+  const onStorage = (event: StorageEvent) => {
+    if (handleThemeStorageEvent(event)) {
+      onStoreChange();
+    }
+  };
   mediaQuery.addEventListener("change", onStoreChange);
   window.addEventListener(PREFERENCES_EVENT, onStoreChange);
-  window.addEventListener("storage", onStoreChange);
+  window.addEventListener("storage", onStorage);
 
   return () => {
     mediaQuery.removeEventListener("change", onStoreChange);
     window.removeEventListener(PREFERENCES_EVENT, onStoreChange);
-    window.removeEventListener("storage", onStoreChange);
+    window.removeEventListener("storage", onStorage);
   };
 }
 

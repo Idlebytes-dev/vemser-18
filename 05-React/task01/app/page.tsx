@@ -54,7 +54,7 @@ export default function Home() {
                   {String(index + 1).padStart(2, "0")}
                 </span>{" "}
                 <span className="flex min-w-0 flex-1 flex-col gap-1 md:flex-row md:items-baseline md:gap-6">
-                  <span className="shrink-0 text-xl font-bold tracking-tight text-ink group-hover:text-link-hover md:w-48">
+                  <span className="shrink-0 text-xl font-bold tracking-tight text-ink group-hover:text-accent md:w-48">
                     {title}
                   </span>{" "}
                   <span className="text-base leading-relaxed text-body">

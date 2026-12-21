@@ -26,8 +26,7 @@ export function BookIllustration() {
           {/* Lombada sombreada à esquerda */}
           <path
             d="M46 86 167 139Q151 156 167 173L46 121Q29 103 46 86Z"
-            fillOpacity=".18"
-            fill="currentColor"
+            fill="var(--book-shade)"
           />
         </g>
       </defs>
