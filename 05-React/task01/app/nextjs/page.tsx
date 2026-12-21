@@ -101,7 +101,7 @@ export default function NextJsPage() {
         </p>
       </section>
 
-      <section className="mt-10">
+      <section data-reveal="" className="mt-10">
         <h2 className="text-2xl font-bold tracking-tight text-ink">
           Onde a interação acontece?
         </h2>
@@ -136,7 +136,7 @@ export default function NextJsPage() {
         </Link>
       </section>
 
-      <section className="mt-10 border-t border-line pt-6">
+      <section data-reveal="" className="mt-10 border-t border-line pt-6">
         <h2 className="text-xl font-bold text-ink">Fontes</h2>
         <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-3 text-link">
           {sources.map(({ href, label }) => (

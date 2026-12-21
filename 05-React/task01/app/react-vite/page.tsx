@@ -143,7 +143,7 @@ export default function ReactVitePage() {
         <CodeExample id="entrada-html" label="index.html (corpo)" code={html} />
       </section>
 
-      <section className="mt-10">
+      <section data-reveal="" className="mt-10">
         <h2 className="text-2xl font-bold tracking-tight text-ink">
           React DOM monta o App
         </h2>
@@ -157,7 +157,7 @@ export default function ReactVitePage() {
         <CodeExample id="montagem" label="src/main.tsx" code={main} />
       </section>
 
-      <section className="mt-10">
+      <section data-reveal="" className="mt-10">
         <h2 className="text-2xl font-bold tracking-tight text-ink">
           React Router escolhe o componente pela URL
         </h2>
@@ -200,7 +200,7 @@ export default function ReactVitePage() {
         </dl>
       </section>
 
-      <section className="mt-10 border-t border-line pt-6">
+      <section data-reveal="" className="mt-10 border-t border-line pt-6">
         <h2 className="text-xl font-bold text-ink">Fontes</h2>
         <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-3 text-link">
           {sources.map(({ href, label }) => (

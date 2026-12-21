@@ -22,10 +22,12 @@ export default function Home() {
           <div className="mt-6">
             <Link
               href="/typescript"
-              className="inline-flex min-h-11 items-center gap-2 rounded-md border border-line-strong bg-btn-primary px-5 py-2.5 font-semibold text-btn-primary-text hover:bg-btn-primary-hover"
+              className="group inline-flex min-h-11 items-center gap-2 rounded-md border border-line-strong bg-btn-primary px-5 py-2.5 font-semibold text-btn-primary-text hover:bg-btn-primary-hover"
             >
               Começar por TypeScript
-              <span aria-hidden="true">→</span>
+              <span aria-hidden="true" className="chapter-arrow">
+                →
+              </span>
             </Link>
           </div>
         </div>
@@ -63,7 +65,7 @@ export default function Home() {
                 </span>{" "}
                 <span
                   aria-hidden="true"
-                  className="shrink-0 text-lg font-medium text-accent"
+                  className="chapter-arrow shrink-0 text-lg font-medium text-accent"
                 >
                   →
                 </span>
@@ -76,6 +78,7 @@ export default function Home() {
       <section
         id="experimente"
         aria-labelledby="experimente-titulo"
+        data-reveal=""
         className="py-10 pb-14 sm:py-12 sm:pb-16"
       >
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start lg:gap-10">
