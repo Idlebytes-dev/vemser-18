@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ChapterNav } from "@/components/ChapterNav";
 
 export const metadata: Metadata = {
   title: "Rotas e componentes no Next.js | Guia de estudos",
@@ -134,6 +135,8 @@ export default function NextJsPage() {
           ))}
         </ul>
       </section>
+
+      <ChapterNav currentHref="/nextjs" />
     </article>
   );
 }

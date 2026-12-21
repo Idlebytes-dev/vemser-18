@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ChapterNav } from "@/components/ChapterNav";
 
 export const metadata: Metadata = {
   title: "React com Vite e React Router | Guia de estudos",
@@ -213,6 +214,8 @@ export default function ReactVitePage() {
           ))}
         </ul>
       </section>
+
+      <ChapterNav currentHref="/react-vite" />
     </article>
   );
 }
