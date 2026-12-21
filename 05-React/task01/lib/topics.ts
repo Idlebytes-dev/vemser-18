@@ -19,6 +19,7 @@ export const topics: readonly Topic[] = [
   },
   {
     title: "Next.js",
+    href: "/nextjs",
     description:
       "O Next.js usa a estrutura de pastas para definir rotas e combina componentes de servidor e de cliente.",
   },
