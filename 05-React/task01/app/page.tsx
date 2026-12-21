@@ -78,7 +78,7 @@ export default function Home() {
         aria-labelledby="experimente-titulo"
         className="py-10 pb-14 sm:py-12 sm:pb-16"
       >
-        <div className="grid gap-6 lg:grid-cols-12 lg:items-start lg:gap-10">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start lg:gap-10">
           <div className="lg:col-span-5">
             <p className="font-mono text-sm font-semibold tracking-wider text-teal-800 uppercase">
               Experimente
@@ -95,7 +95,7 @@ export default function Home() {
             </p>
             <Link
               href="/typescript#demo-transpilacao"
-              className="mt-4 inline-block font-semibold text-teal-800 underline decoration-amber-400 decoration-2 underline-offset-4 hover:text-teal-950"
+              className="mt-4 inline-flex min-h-11 items-center font-semibold text-teal-800 underline decoration-amber-400 decoration-2 underline-offset-4 hover:text-teal-950"
             >
               Ler a explicação completa em TypeScript
             </Link>
