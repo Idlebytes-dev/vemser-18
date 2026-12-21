@@ -9,7 +9,7 @@ export default function Home() {
     <>
       <section className="flex flex-col gap-8 py-10 md:flex-row md:items-center md:justify-between lg:py-14">
         <div className="max-w-xl">
-          <h1 className="text-4xl font-bold tracking-tight text-ink sm:text-5xl lg:text-7xl">
+          <h1 className="wrap-break-word text-4xl font-bold tracking-tight text-ink sm:text-5xl lg:text-7xl">
             React e Next.js{" "}
             <span className="block font-serif font-normal italic text-accent underline decoration-amber-accent decoration-4 underline-offset-8">
               na prática
@@ -22,7 +22,7 @@ export default function Home() {
           <div className="mt-6">
             <Link
               href="/typescript"
-              className="inline-flex min-h-11 items-center gap-2 rounded-md border border-transparent bg-btn-primary px-5 py-2.5 font-semibold text-btn-primary-text hover:bg-btn-primary-hover"
+              className="inline-flex min-h-11 items-center gap-2 rounded-md border border-line-strong bg-btn-primary px-5 py-2.5 font-semibold text-btn-primary-text hover:bg-btn-primary-hover"
             >
               Começar por TypeScript
               <span aria-hidden="true">→</span>
@@ -54,10 +54,10 @@ export default function Home() {
                   {String(index + 1).padStart(2, "0")}
                 </span>{" "}
                 <span className="flex min-w-0 flex-1 flex-col gap-1 md:flex-row md:items-baseline md:gap-6">
-                  <span className="shrink-0 text-xl font-bold tracking-tight text-ink group-hover:text-accent md:w-48">
+                  <span className="shrink-0 wrap-break-word text-xl font-bold tracking-tight text-ink group-hover:text-accent md:w-48">
                     {title}
                   </span>{" "}
-                  <span className="text-base leading-relaxed text-body">
+                  <span className="wrap-break-word text-base leading-relaxed text-body">
                     {question}
                   </span>
                 </span>{" "}

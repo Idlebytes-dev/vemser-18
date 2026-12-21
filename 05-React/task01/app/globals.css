@@ -2,6 +2,7 @@
 
 :root {
   color-scheme: light;
+  font-size: calc(100% * var(--text-scale, 1));
   --bg-page: #fafaf9;
   --bg-surface: #ffffff;
   --bg-surface-hover: #f1f5f4;
@@ -110,6 +111,113 @@
   --book-shade: rgba(4, 21, 24, 0.42);
 }
 
+/* Alto contraste — tema claro */
+:root[data-contrast="high"] {
+  --bg-page: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-surface-hover: #e6f4f1;
+  --bg-code: #000000;
+  --bg-code-active: #ffe600;
+  --text-code: #ffffff;
+  --text-code-active: #000000;
+  --text-code-accent: #ffe600;
+  --bg-button-primary: #000000;
+  --bg-button-primary-hover: #042f2e;
+  --text-button-primary: #ffffff;
+  --text-primary: #000000;
+  --text-body: #0f172a;
+  --text-muted: #1e293b;
+  --text-accent: #064e3b;
+  --text-link: #064e3b;
+  --text-link-hover: #000000;
+  --border-subtle: #000000;
+  --border-strong: #000000;
+  --border-code: #ffffff;
+  --accent-amber: #b45309;
+  --focus-ring: #000000;
+  --focus-ring-code: #ffe600;
+  --table-head-bg: #000000;
+  --table-head-text: #ffffff;
+  --book-stroke: #000000;
+  --book-pages: #ffffff;
+  --book-bottom: #99f6e4;
+  --book-middle: #f59e0b;
+  --book-top: #064e3b;
+  --book-symbol: #ffffff;
+}
+
+/* Alto contraste — tema escuro (via preferência do sistema) */
+@media (prefers-color-scheme: dark) {
+  :root[data-contrast="high"]:not([data-theme="light"]) {
+    --bg-page: #000000;
+    --bg-surface: #0a0a0a;
+    --bg-surface-hover: #1a2e2c;
+    --bg-code: #000000;
+    --bg-code-active: #ffe600;
+    --text-code: #ffffff;
+    --text-code-active: #000000;
+    --text-code-accent: #ffe600;
+    --bg-button-primary: #ffe600;
+    --bg-button-primary-hover: #ffffff;
+    --text-button-primary: #000000;
+    --text-primary: #ffffff;
+    --text-body: #ffffff;
+    --text-muted: #e2e8f0;
+    --text-accent: #67e8f9;
+    --text-link: #67e8f9;
+    --text-link-hover: #ffe600;
+    --border-subtle: #e2e8f0;
+    --border-strong: #ffffff;
+    --border-code: #ffffff;
+    --accent-amber: #ffe600;
+    --focus-ring: #ffe600;
+    --focus-ring-code: #ffe600;
+    --table-head-bg: #1a2e2c;
+    --table-head-text: #ffffff;
+    --book-stroke: #ffffff;
+    --book-pages: #000000;
+    --book-bottom: #0f766e;
+    --book-middle: #ffe600;
+    --book-top: #115e59;
+    --book-symbol: #ffffff;
+  }
+}
+
+/* Alto contraste — tema escuro explícito */
+:root[data-contrast="high"][data-theme="dark"] {
+  --bg-page: #000000;
+  --bg-surface: #0a0a0a;
+  --bg-surface-hover: #1a2e2c;
+  --bg-code: #000000;
+  --bg-code-active: #ffe600;
+  --text-code: #ffffff;
+  --text-code-active: #000000;
+  --text-code-accent: #ffe600;
+  --bg-button-primary: #ffe600;
+  --bg-button-primary-hover: #ffffff;
+  --text-button-primary: #000000;
+  --text-primary: #ffffff;
+  --text-body: #ffffff;
+  --text-muted: #e2e8f0;
+  --text-accent: #67e8f9;
+  --text-link: #67e8f9;
+  --text-link-hover: #ffe600;
+  --border-subtle: #e2e8f0;
+  --border-strong: #ffffff;
+  --border-code: #ffffff;
+  --accent-amber: #ffe600;
+  --focus-ring: #ffe600;
+  --focus-ring-code: #ffe600;
+  --table-head-bg: #1a2e2c;
+  --table-head-text: #ffffff;
+  --book-stroke: #ffffff;
+  --book-pages: #000000;
+  --book-bottom: #0f766e;
+  --book-middle: #ffe600;
+  --book-top: #115e59;
+  --book-symbol: #ffffff;
+}
+
 @theme inline {
   --color-page: var(--bg-page);
   --color-surface: var(--bg-surface);
@@ -143,6 +251,10 @@
   button:focus-visible {
     @apply rounded-sm outline-3 outline-offset-4 outline-focus;
   }
+
+  :not(pre) > code {
+    overflow-wrap: anywhere;
+  }
 }
 
 .theme-icon-sun {
@@ -169,4 +281,24 @@
 
 :root[data-theme="dark"] .theme-icon-moon {
   display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+:root[data-motion="reduce"] *,
+:root[data-motion="reduce"] *::before,
+:root[data-motion="reduce"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
 }

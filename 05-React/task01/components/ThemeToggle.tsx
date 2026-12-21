@@ -6,7 +6,7 @@ import {
   getResolvedTheme,
   handleThemeStorageEvent,
   PREFERENCES_EVENT,
-  syncThemeFromStorage,
+  syncPreferencesFromStorage,
   type Theme,
 } from "@/lib/preferences";
 
@@ -39,9 +39,9 @@ export function ThemeToggle() {
     getServerSnapshot,
   );
 
-  // Re-apply stored preference if React Strict Mode resets <html> attributes in dev.
+  // Re-apply stored preferences if React Strict Mode resets <html> attributes in dev.
   useLayoutEffect(() => {
-    syncThemeFromStorage();
+    syncPreferencesFromStorage();
   }, []);
 
   const isDark = theme === "dark";

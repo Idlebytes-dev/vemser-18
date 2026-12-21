@@ -15,7 +15,7 @@ export default function TypeScriptPage() {
       <p className="font-mono text-sm font-semibold text-accent">
         01 / TypeScript
       </p>
-      <h1 className="mt-4 text-balance text-4xl font-bold tracking-tight text-ink sm:text-5xl">
+      <h1 className="mt-4 wrap-break-word text-balance text-4xl font-bold tracking-tight text-ink sm:text-5xl">
         O que muda quando TypeScript{" "}
         <span className="font-serif font-normal italic text-accent">
           vira JavaScript?
