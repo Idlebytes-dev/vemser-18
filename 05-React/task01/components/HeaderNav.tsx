@@ -13,11 +13,17 @@ const DESKTOP_MEDIA_QUERY = "(min-width: 64rem)";
 
 export function HeaderNav({ topics }: HeaderNavProps) {
   const pathname = usePathname();
-  const [openPath, setOpenPath] = useState<string | null>(null);
+  const [isOpen, setIsOpen] = useState(false);
+  const [prevPathname, setPrevPathname] = useState(pathname);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const navRef = useRef<HTMLElement>(null);
 
-  const isOpen = openPath === pathname;
+  if (prevPathname !== pathname) {
+    setPrevPathname(pathname);
+    if (isOpen) {
+      setIsOpen(false);
+    }
+  }
 
   const destinations = [
     { title: "Início", href: "/" },
@@ -28,7 +34,7 @@ export function HeaderNav({ topics }: HeaderNavProps) {
     const mediaQuery = window.matchMedia(DESKTOP_MEDIA_QUERY);
     const handleViewportChange = (event: MediaQueryListEvent) => {
       if (event.matches) {
-        setOpenPath(null);
+        setIsOpen(false);
       }
     };
     mediaQuery.addEventListener("change", handleViewportChange);
@@ -40,7 +46,7 @@ export function HeaderNav({ topics }: HeaderNavProps) {
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setOpenPath(null);
+        setIsOpen(false);
         buttonRef.current?.focus();
       }
     };
@@ -54,7 +60,7 @@ export function HeaderNav({ topics }: HeaderNavProps) {
       ) {
         return;
       }
-      setOpenPath(null);
+      setIsOpen(false);
     };
 
     document.addEventListener("keydown", handleKeyDown);
@@ -76,7 +82,7 @@ export function HeaderNav({ topics }: HeaderNavProps) {
         aria-expanded={isOpen}
         aria-controls="navegacao-principal"
         aria-label={isOpen ? "Fechar menu de navegação" : "Abrir menu de navegação"}
-        onClick={() => setOpenPath(isOpen ? null : pathname)}
+        onClick={() => setIsOpen((open) => !open)}
         className="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-md border border-teal-900/20 text-teal-950 hover:bg-teal-900/5 lg:hidden"
       >
         <svg
@@ -113,7 +119,7 @@ export function HeaderNav({ topics }: HeaderNavProps) {
               key={href}
               href={href}
               aria-current={isCurrent ? "page" : undefined}
-              onClick={() => setOpenPath(null)}
+              onClick={() => setIsOpen(false)}
               className={
                 isCurrent
                   ? "inline-flex min-h-11 items-center px-1 py-2 font-semibold text-teal-950 underline decoration-amber-400 decoration-2 underline-offset-6"

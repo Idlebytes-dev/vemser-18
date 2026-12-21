@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { topics } from "@/lib/topics";
+import { topics, type TopicHref } from "@/lib/topics";
 
 type ChapterNavProps = {
-  currentHref: string;
+  currentHref: TopicHref;
 };
 
 type Destination = {
