@@ -54,8 +54,13 @@ export default function NextJsPage() {
           <code>index.tsx</code> representa a raiz da pasta.
         </p>
 
-        <div className="mt-4 overflow-x-auto">
-          <table className="w-full table-fixed border-collapse border border-line-strong text-left text-sm leading-5">
+        <div
+          role="region"
+          aria-label="Arquivos equivalentes no App Router e no Pages Router"
+          tabIndex={0}
+          className="mt-4 overflow-x-auto focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+        >
+          <table className="w-full min-w-72 table-fixed border-collapse border border-line-strong text-left text-sm leading-5">
             <caption className="sr-only">
               Arquivos equivalentes para cada URL nos dois roteadores
             </caption>

@@ -144,6 +144,7 @@
   --book-middle: #f59e0b;
   --book-top: #064e3b;
   --book-symbol: #ffffff;
+  --book-shade: rgba(0, 0, 0, 0.28);
 }
 
 /* Alto contraste — tema escuro (via preferência do sistema) */
@@ -180,6 +181,7 @@
     --book-middle: #ffe600;
     --book-top: #115e59;
     --book-symbol: #ffffff;
+    --book-shade: rgba(0, 0, 0, 0.55);
   }
 }
 
@@ -216,6 +218,7 @@
   --book-middle: #ffe600;
   --book-top: #115e59;
   --book-symbol: #ffffff;
+  --book-shade: rgba(0, 0, 0, 0.55);
 }
 
 @theme inline {

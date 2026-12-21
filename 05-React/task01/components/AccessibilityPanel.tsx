@@ -16,6 +16,7 @@ import {
   getReduceMotion,
   getSystemReducedMotion,
   getTextScale,
+  handlePreferencesStorageEvent,
   HEADER_DISCLOSURE_EVENT,
   notifyHeaderDisclosure,
   PREFERENCES_EVENT,
@@ -27,14 +28,19 @@ import {
 
 function subscribePreferences(onStoreChange: () => void) {
   const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const onStorage = (event: StorageEvent) => {
+    if (handlePreferencesStorageEvent(event)) {
+      onStoreChange();
+    }
+  };
   motionQuery.addEventListener("change", onStoreChange);
   window.addEventListener(PREFERENCES_EVENT, onStoreChange);
-  window.addEventListener("storage", onStoreChange);
+  window.addEventListener("storage", onStorage);
 
   return () => {
     motionQuery.removeEventListener("change", onStoreChange);
     window.removeEventListener(PREFERENCES_EVENT, onStoreChange);
-    window.removeEventListener("storage", onStoreChange);
+    window.removeEventListener("storage", onStorage);
   };
 }
 
@@ -48,12 +54,18 @@ function getServerFalse(): boolean {
 
 export function AccessibilityPanel() {
   const pathname = usePathname();
-  const [openPath, setOpenPath] = useState<string | null>(null);
+  const [isOpen, setIsOpen] = useState(false);
+  const [prevPathname, setPrevPathname] = useState(pathname);
   const [announcement, setAnnouncement] = useState("");
   const buttonRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
-  const isOpen = openPath === pathname;
+  if (prevPathname !== pathname) {
+    setPrevPathname(pathname);
+    if (isOpen) {
+      setIsOpen(false);
+    }
+  }
 
   const textScale = useSyncExternalStore(
     subscribePreferences,
@@ -84,7 +96,7 @@ export function AccessibilityPanel() {
     const handleOtherDisclosure = (event: Event) => {
       const detail = (event as CustomEvent<string>).detail;
       if (detail !== "accessibility") {
-        setOpenPath(null);
+        setIsOpen(false);
       }
     };
     window.addEventListener(HEADER_DISCLOSURE_EVENT, handleOtherDisclosure);
@@ -100,7 +112,7 @@ export function AccessibilityPanel() {
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setOpenPath(null);
+        setIsOpen(false);
         buttonRef.current?.focus();
       }
     };
@@ -114,7 +126,7 @@ export function AccessibilityPanel() {
       ) {
         return;
       }
-      setOpenPath(null);
+      setIsOpen(false);
     };
 
     document.addEventListener("keydown", handleKeyDown);
@@ -134,10 +146,10 @@ export function AccessibilityPanel() {
 
   function handleTogglePanel() {
     if (isOpen) {
-      setOpenPath(null);
+      setIsOpen(false);
     } else {
       notifyHeaderDisclosure("accessibility");
-      setOpenPath(pathname);
+      setIsOpen(true);
     }
   }
 
@@ -229,7 +241,7 @@ export function AccessibilityPanel() {
         hidden={!isOpen}
         className={
           isOpen
-            ? "order-last mt-2 w-full rounded-lg border border-line-strong bg-surface p-4 text-ink shadow-lg sm:absolute sm:top-full sm:right-0 sm:z-40 sm:w-[min(22rem,calc(100vw-24px))]"
+            ? "order-last mt-2 w-full rounded-lg border border-line-strong bg-surface p-3 text-ink shadow-lg sm:absolute sm:top-full sm:right-0 sm:z-40 sm:w-[min(22rem,100%)] sm:p-4"
             : "hidden"
         }
       >
@@ -246,7 +258,7 @@ export function AccessibilityPanel() {
           aria-describedby="limites-tamanho-texto"
           className="mt-4 border-t border-line pt-4"
         >
-          <p className="flex items-baseline justify-between gap-2 text-sm font-semibold text-ink">
+          <p className="flex flex-wrap items-baseline justify-between gap-2 text-sm font-semibold text-ink">
             <span id="rotulo-tamanho-texto">Tamanho do texto</span>
             <span className="font-mono text-accent">{textScale}%</span>
           </p>
@@ -307,10 +319,10 @@ export function AccessibilityPanel() {
             type="button"
             aria-pressed={highContrast}
             onClick={handleToggleContrast}
-            className="mt-2 flex min-h-11 w-full cursor-pointer items-center justify-between gap-2 rounded-md border border-line-strong bg-page px-3 py-2 text-left text-sm font-semibold text-ink hover:bg-surface-hover aria-pressed:bg-btn-primary aria-pressed:text-btn-primary-text"
+            className="mt-2 flex min-h-11 w-full cursor-pointer flex-wrap items-center justify-between gap-2 rounded-md border border-line-strong bg-page px-3 py-2 text-left text-sm font-semibold text-ink hover:bg-surface-hover aria-pressed:bg-btn-primary aria-pressed:text-btn-primary-text"
           >
             <span>Alto contraste</span>
-            <span className="font-mono text-xs">
+            <span aria-hidden="true" className="font-mono text-xs">
               {highContrast ? "Ativo" : "Padrão"}
             </span>
           </button>
@@ -328,10 +340,10 @@ export function AccessibilityPanel() {
             type="button"
             aria-pressed={reduceMotion}
             onClick={handleToggleMotion}
-            className="mt-2 flex min-h-11 w-full cursor-pointer items-center justify-between gap-2 rounded-md border border-line-strong bg-page px-3 py-2 text-left text-sm font-semibold text-ink hover:bg-surface-hover aria-pressed:bg-btn-primary aria-pressed:text-btn-primary-text"
+            className="mt-2 flex min-h-11 w-full cursor-pointer flex-wrap items-center justify-between gap-2 rounded-md border border-line-strong bg-page px-3 py-2 text-left text-sm font-semibold text-ink hover:bg-surface-hover aria-pressed:bg-btn-primary aria-pressed:text-btn-primary-text"
           >
             <span>Reduzir movimento</span>
-            <span className="font-mono text-xs">
+            <span aria-hidden="true" className="font-mono text-xs">
               {reduceMotion ? "Ativo" : "Sistema"}
             </span>
           </button>
