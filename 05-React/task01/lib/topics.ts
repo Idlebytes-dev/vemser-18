@@ -13,6 +13,7 @@ export const topics: readonly Topic[] = [
   },
   {
     title: "React com Vite",
+    href: "/react-vite",
     description:
       "O Vite carrega a aplicação, o React DOM exibe a interface e o React Router escolhe a página pela URL.",
   },
