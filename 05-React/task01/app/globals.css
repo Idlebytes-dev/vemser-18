@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+@layer base {
+  a:focus-visible {
+    @apply rounded-sm outline-3 outline-offset-4 outline-teal-700;
+  }
+}
