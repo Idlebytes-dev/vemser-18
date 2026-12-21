@@ -34,7 +34,11 @@ export default function TypeScriptPage() {
         sem gerar arquivos JavaScript.
       </p>
 
-      <section id="demo-transpilacao" className="mt-10 scroll-mt-6">
+      <section
+        id="demo-transpilacao"
+        data-reveal=""
+        className="mt-10 scroll-mt-6"
+      >
         <h2 className="text-2xl font-bold tracking-tight text-ink">
           Dobrar um número
         </h2>
@@ -56,7 +60,7 @@ export default function TypeScriptPage() {
         </p>
       </section>
 
-      <section className="mt-10 border-t border-line pt-6">
+      <section data-reveal="" className="mt-10 border-t border-line pt-6">
         <h2 className="text-xl font-bold text-ink">Fontes</h2>
         <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-3 text-link [&_a]:underline [&_a]:underline-offset-4 [&_a:hover]:text-link-hover">
           <li>

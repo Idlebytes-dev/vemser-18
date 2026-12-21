@@ -199,8 +199,21 @@ export function handlePreferencesStorageEvent(event: StorageEvent): boolean {
   return true;
 }
 
+let themeTransitionTimer: number | undefined;
+
 export function applyTheme(theme: Theme): void {
-  document.documentElement.setAttribute("data-theme", theme);
+  const root = document.documentElement;
+  const reducedMotion = getReduceMotion() || getSystemReducedMotion();
+
+  if (!reducedMotion) {
+    root.setAttribute("data-theme-transition", "true");
+    window.clearTimeout(themeTransitionTimer);
+    themeTransitionTimer = window.setTimeout(() => {
+      root.removeAttribute("data-theme-transition");
+    }, 220);
+  }
+
+  root.setAttribute("data-theme", theme);
   safeWriteStorage(THEME_STORAGE_KEY, theme);
   window.dispatchEvent(new Event(PREFERENCES_EVENT));
 }
