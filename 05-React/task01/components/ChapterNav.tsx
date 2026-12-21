@@ -43,28 +43,28 @@ export function ChapterNav({ currentHref }: ChapterNavProps) {
   return (
     <nav
       aria-label="Navegação entre capítulos"
-      className="mt-10 grid gap-4 border-t border-teal-900/20 pt-6 sm:grid-cols-2"
+      className="mt-10 grid gap-4 border-t border-line pt-6 sm:grid-cols-2"
     >
       <Link
         href={previous.href}
-        className="group flex min-h-11 flex-col rounded-lg border border-teal-900/20 px-4 py-3 transition-colors hover:bg-teal-900/5"
+        className="group flex min-h-11 flex-col rounded-lg border border-line-strong bg-surface px-4 py-3 hover:bg-surface-hover"
       >
-        <span className="font-mono text-xs font-semibold text-teal-800 uppercase">
+        <span className="font-mono text-xs font-semibold text-accent uppercase">
           {previous.label}
         </span>{" "}
-        <span className="mt-1 inline-flex items-center gap-2 text-base font-bold text-teal-950 group-hover:text-teal-800">
+        <span className="mt-1 inline-flex items-center gap-2 text-base font-bold text-ink group-hover:text-accent">
           <span aria-hidden="true">←</span> {previous.title}
         </span>
       </Link>
 
       <Link
         href={next.href}
-        className="group flex min-h-11 flex-col rounded-lg border border-teal-900/20 px-4 py-3 transition-colors hover:bg-teal-900/5 sm:items-end sm:text-right"
+        className="group flex min-h-11 flex-col rounded-lg border border-line-strong bg-surface px-4 py-3 hover:bg-surface-hover sm:items-end sm:text-right"
       >
-        <span className="font-mono text-xs font-semibold text-teal-800 uppercase">
+        <span className="font-mono text-xs font-semibold text-accent uppercase">
           {next.label}
         </span>{" "}
-        <span className="mt-1 inline-flex items-center gap-2 text-base font-bold text-teal-950 group-hover:text-teal-800">
+        <span className="mt-1 inline-flex items-center gap-2 text-base font-bold text-ink group-hover:text-accent">
           {next.title} <span aria-hidden="true">→</span>
         </span>
       </Link>

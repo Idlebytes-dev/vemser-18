@@ -93,17 +93,17 @@ function CodeExample({
   code: string;
 }) {
   return (
-    <figure className="mt-4 min-w-0 rounded-lg bg-teal-950 text-stone-50">
+    <figure className="mt-4 min-w-0 rounded-lg border border-line-strong bg-code-bg text-code-text">
       <figcaption
         id={id}
-        className="border-b border-white/20 px-4 py-2 font-mono text-sm font-semibold text-amber-300"
+        className="border-b border-line-code px-4 py-2 font-mono text-sm font-semibold text-code-accent"
       >
         {label}
       </figcaption>
       <pre
         aria-labelledby={id}
         tabIndex={0}
-        className="overflow-x-auto rounded-b-lg p-4 text-sm leading-6 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-amber-300"
+        className="overflow-x-auto rounded-b-lg p-4 text-sm leading-6 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-focus-code"
       >
         <code>{code}</code>
       </pre>
@@ -113,16 +113,19 @@ function CodeExample({
 
 export default function ReactVitePage() {
   return (
-    <article className="mx-auto max-w-3xl py-12 leading-7 text-slate-700 sm:py-16">
-      <h1 className="text-balance text-4xl font-bold tracking-tight text-teal-950 sm:text-5xl">
+    <article className="mx-auto max-w-3xl py-12 leading-7 text-body sm:py-16">
+      <p className="font-mono text-sm font-semibold text-accent">
+        02 / React com Vite
+      </p>
+      <h1 className="mt-4 text-balance text-4xl font-bold tracking-tight text-ink sm:text-5xl">
         Como o React chega à tela{" "}
-        <span className="font-serif font-normal italic text-teal-800">
+        <span className="font-serif font-normal italic text-accent">
           e escolhe uma página?
         </span>
       </h1>
 
       <section className="mt-8">
-        <h2 className="text-2xl font-bold tracking-tight text-teal-950">
+        <h2 className="text-2xl font-bold tracking-tight text-ink">
           Vite serve o HTML e carrega o módulo
         </h2>
         <p className="mt-2">
@@ -141,7 +144,7 @@ export default function ReactVitePage() {
       </section>
 
       <section className="mt-10">
-        <h2 className="text-2xl font-bold tracking-tight text-teal-950">
+        <h2 className="text-2xl font-bold tracking-tight text-ink">
           React DOM monta o App
         </h2>
         <p className="mt-2">
@@ -155,7 +158,7 @@ export default function ReactVitePage() {
       </section>
 
       <section className="mt-10">
-        <h2 className="text-2xl font-bold tracking-tight text-teal-950">
+        <h2 className="text-2xl font-bold tracking-tight text-ink">
           React Router escolhe o componente pela URL
         </h2>
         <p className="mt-2">
@@ -171,23 +174,23 @@ export default function ReactVitePage() {
           <code>/sobre</code> diretamente em produção, o servidor da aplicação
           de exemplo precisa devolver o <code>index.html</code> para esse caminho.
         </p>
-        <dl className="mt-5 space-y-3 border-l-2 border-teal-700/40 pl-4">
+        <dl className="mt-5 space-y-3 border-l-2 border-line-strong pl-4">
           <div>
-            <dt className="font-semibold text-teal-950">Versão estável</dt>
+            <dt className="font-semibold text-ink">Versão estável</dt>
             <dd>
               React Router 8.5.5, verificada em{" "}
               <time dateTime="2026-12-20">20 de dezembro de 2026</time>.
             </dd>
           </div>
           <div>
-            <dt className="font-semibold text-teal-950">Aplicação</dt>
+            <dt className="font-semibold text-ink">Aplicação</dt>
             <dd>
               Roteamento em aplicações React. Neste exemplo, o modo declarativo
               associa os caminhos às telas.
             </dd>
           </div>
           <div>
-            <dt className="font-semibold text-teal-950">Autoria e manutenção</dt>
+            <dt className="font-semibold text-ink">Autoria e manutenção</dt>
             <dd>
               Michael Jackson e Ryan Florence criaram o projeto em 2014.
               Hoje, a equipe do Remix mantém o projeto sob a governança de
@@ -197,16 +200,16 @@ export default function ReactVitePage() {
         </dl>
       </section>
 
-      <section className="mt-10 border-t border-teal-900/20 pt-6">
-        <h2 className="text-xl font-bold text-teal-950">Fontes</h2>
-        <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-3 text-teal-800">
+      <section className="mt-10 border-t border-line pt-6">
+        <h2 className="text-xl font-bold text-ink">Fontes</h2>
+        <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-3 text-link">
           {sources.map(({ href, label }) => (
             <li key={href}>
               <a
                 href={href}
                 target="_blank"
                 rel="noopener"
-                className="underline underline-offset-4"
+                className="underline underline-offset-4 hover:text-link-hover"
               >
                 {label}
               </a>

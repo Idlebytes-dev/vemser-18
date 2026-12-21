@@ -3,7 +3,7 @@ export function BookIllustration() {
     <svg
       aria-hidden="true"
       viewBox="0 0 360 260"
-      className="hidden w-1/3 max-w-90 shrink-0 md:block lg:mr-10"
+      className="hidden w-1/3 max-w-90 shrink-0 text-[var(--book-stroke)] md:block lg:mr-10"
       stroke="currentColor"
       strokeWidth="2.5"
       strokeLinejoin="round"
@@ -17,7 +17,7 @@ export function BookIllustration() {
           {/* Bloco de páginas à direita */}
           <path
             d="M167 139 316 74V109L167 173Q151 156 167 139Z"
-            className="fill-stone-50"
+            fill="var(--book-pages)"
           />
 
           {/* Linhas que separam as folhas */}
@@ -26,21 +26,20 @@ export function BookIllustration() {
           {/* Lombada sombreada à esquerda */}
           <path
             d="M46 86 167 139Q151 156 167 173L46 121Q29 103 46 86Z"
-            fillOpacity=".18"
-            fill="currentColor"
+            fill="var(--book-shade)"
           />
         </g>
       </defs>
 
       {/* Livros da base ao topo, com 34 unidades de distância vertical */}
-      <use href="#book" y="68" className="fill-teal-200" />
-      <use href="#book" x="13" y="34" className="fill-amber-300" />
-      <use href="#book" className="fill-teal-700" />
+      <use href="#book" y="68" fill="var(--book-bottom)" />
+      <use href="#book" x="13" y="34" fill="var(--book-middle)" />
+      <use href="#book" fill="var(--book-top)" />
 
       {/* Fita marca-páginas do livro de cima */}
       <path
         d="M221 116 244 106V150L232 146 221 160Z"
-        className="fill-amber-300"
+        fill="var(--book-middle)"
       />
 
       {/* Símbolo de código </> inclinado no mesmo plano da capa */}
@@ -48,7 +47,8 @@ export function BookIllustration() {
         d="M-21 -20 -43 0 -21 20 M9 -29 -9 29 M21 -20 43 0 21 20"
         transform="matrix(1 -.42 .95 .4 181 81)"
         strokeWidth="9"
-        className="fill-none stroke-stone-50"
+        fill="none"
+        stroke="var(--book-symbol)"
       />
 
       {/* Raios acima da pilha */}

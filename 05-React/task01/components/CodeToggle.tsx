@@ -16,11 +16,11 @@ export function CodeToggle({ typescript, javascript }: CodeToggleProps) {
   const isTypeScript = language === "TypeScript";
 
   return (
-    <div className="overflow-hidden rounded-lg bg-teal-950 text-stone-50">
+    <div className="overflow-hidden rounded-lg border border-line-strong bg-code-bg text-code-text">
       <div
         role="group"
         aria-label="Linguagem do exemplo"
-        className="flex gap-2 border-b border-white/20 p-3"
+        className="flex flex-wrap gap-2 border-b border-line-code p-3"
       >
         {languages.map((name) => (
           <button
@@ -28,7 +28,7 @@ export function CodeToggle({ typescript, javascript }: CodeToggleProps) {
             type="button"
             aria-pressed={language === name}
             onClick={() => setLanguage(name)}
-            className="min-h-11 cursor-pointer rounded-md px-3 text-sm font-semibold hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300 aria-pressed:bg-teal-100 aria-pressed:text-teal-950"
+            className="min-h-11 cursor-pointer rounded-md border border-transparent px-3 text-sm font-semibold hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-code aria-pressed:border-line-code aria-pressed:bg-code-active-bg aria-pressed:text-code-active-text"
           >
             {name}
           </button>
@@ -37,14 +37,14 @@ export function CodeToggle({ typescript, javascript }: CodeToggleProps) {
       <p
         id={labelId}
         aria-live="polite"
-        className="px-5 pt-4 font-mono text-sm text-amber-300"
+        className="px-5 pt-4 font-mono text-sm text-code-accent"
       >
         {isTypeScript ? "dobrar.ts" : "dobrar.js"} · {language}
       </p>
       <pre
         aria-labelledby={labelId}
         tabIndex={0}
-        className="overflow-x-auto p-5 text-sm leading-7 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-amber-300 sm:text-base"
+        className="overflow-x-auto p-5 text-sm leading-7 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-focus-code sm:text-base"
       >
         <code>{isTypeScript ? typescript : javascript}</code>
       </pre>
