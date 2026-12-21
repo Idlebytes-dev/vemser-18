@@ -83,7 +83,7 @@ export function HeaderNav({ topics }: HeaderNavProps) {
         aria-controls="navegacao-principal"
         aria-label={isOpen ? "Fechar menu de navegação" : "Abrir menu de navegação"}
         onClick={() => setIsOpen((open) => !open)}
-        className="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-md border border-teal-900/20 text-teal-950 hover:bg-teal-900/5 lg:hidden"
+        className="ml-auto inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-md border border-line-strong bg-surface text-ink hover:bg-surface-hover lg:hidden"
       >
         <svg
           aria-hidden="true"
@@ -108,8 +108,8 @@ export function HeaderNav({ topics }: HeaderNavProps) {
         aria-label="Principal"
         className={
           isOpen
-            ? "order-last flex w-full flex-col border-t border-teal-900/15 pt-2 pb-1 lg:order-none lg:flex lg:w-auto lg:flex-row lg:items-center lg:gap-x-5 lg:border-t-0 lg:py-0"
-            : "hidden lg:flex lg:items-center lg:gap-x-5"
+            ? "order-last flex w-full flex-col border-t border-line pt-2 pb-1 lg:order-none lg:ml-auto lg:flex lg:w-auto lg:flex-row lg:items-center lg:gap-x-5 lg:border-t-0 lg:py-0"
+            : "hidden lg:ml-auto lg:flex lg:items-center lg:gap-x-5"
         }
       >
         {destinations.map(({ title, href }) => {
@@ -122,8 +122,8 @@ export function HeaderNav({ topics }: HeaderNavProps) {
               onClick={() => setIsOpen(false)}
               className={
                 isCurrent
-                  ? "inline-flex min-h-11 items-center px-1 py-2 font-semibold text-teal-950 underline decoration-amber-400 decoration-2 underline-offset-6"
-                  : "inline-flex min-h-11 items-center px-1 py-2 font-medium text-teal-800 underline-offset-6 hover:text-teal-950 hover:underline"
+                  ? "inline-flex min-h-11 items-center px-1 py-2 font-semibold text-ink underline decoration-amber-accent decoration-2 underline-offset-6"
+                  : "inline-flex min-h-11 items-center px-1 py-2 font-medium text-link underline-offset-6 hover:text-link-hover hover:underline"
               }
             >
               {title}

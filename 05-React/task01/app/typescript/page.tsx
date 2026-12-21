@@ -11,30 +11,31 @@ export const metadata: Metadata = {
 
 export default function TypeScriptPage() {
   return (
-    <article className="mx-auto max-w-3xl py-12 leading-7 text-slate-700 sm:py-16">
-      <p className="font-mono text-sm font-semibold text-teal-800">
+    <article className="mx-auto max-w-3xl py-12 leading-7 text-body sm:py-16">
+      <p className="font-mono text-sm font-semibold text-accent">
         01 / TypeScript
       </p>
-      <h1 className="mt-4 text-balance text-4xl font-bold tracking-tight text-teal-950 sm:text-5xl">
+      <h1 className="mt-4 text-balance text-4xl font-bold tracking-tight text-ink sm:text-5xl">
         O que muda quando TypeScript{" "}
-        <span className="font-serif font-normal italic text-teal-800">
+        <span className="font-serif font-normal italic text-accent">
           vira JavaScript?
         </span>
       </h1>
       <p className="mt-6">
-        Na <strong>transpilação</strong>, o compilador transforma o código
-        TypeScript em JavaScript. Ele remove as anotações de tipo e, quando
-        necessário, adapta a sintaxe à versão de JavaScript escolhida.
+        Na <strong className="text-ink">transpilação</strong>, o compilador
+        transforma o código TypeScript em JavaScript. Ele remove as anotações de
+        tipo e, quando necessário, adapta a sintaxe à versão de JavaScript
+        escolhida.
       </p>
       <p className="mt-4">
-        A <strong>verificação de tipos</strong> detecta erros antes da execução,
-        como passar um texto para uma função que espera um número. Com{" "}
-        <code>tsc --noEmit</code>, o compilador verifica o código sem gerar
-        arquivos JavaScript.
+        A <strong className="text-ink">verificação de tipos</strong> detecta
+        erros antes da execução, como passar um texto para uma função que espera
+        um número. Com <code>tsc --noEmit</code>, o compilador verifica o código
+        sem gerar arquivos JavaScript.
       </p>
 
       <section id="demo-transpilacao" className="mt-10 scroll-mt-6">
-        <h2 className="text-2xl font-bold tracking-tight text-teal-950">
+        <h2 className="text-2xl font-bold tracking-tight text-ink">
           Dobrar um número
         </h2>
         <p className="mt-2 mb-5">
@@ -51,13 +52,13 @@ export default function TypeScriptPage() {
         </p>
         <p className="mt-3">
           Por isso, nas duas versões, <code>dobrar(3)</code> calcula{" "}
-          <code>3 * 2</code> e retorna <strong>6</strong>.
+          <code>3 * 2</code> e retorna <strong className="text-ink">6</strong>.
         </p>
       </section>
 
-      <section className="mt-10 border-t border-teal-900/20 pt-6">
-        <h2 className="text-xl font-bold text-teal-950">Fontes</h2>
-        <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-3 text-teal-800 [&_a]:underline [&_a]:underline-offset-4">
+      <section className="mt-10 border-t border-line pt-6">
+        <h2 className="text-xl font-bold text-ink">Fontes</h2>
+        <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-3 text-link [&_a]:underline [&_a]:underline-offset-4 [&_a:hover]:text-link-hover">
           <li>
             <a
               href="https://www.typescriptlang.org/docs/handbook/2/basic-types.html#erased-types"

@@ -1,8 +1,169 @@
 @import "tailwindcss";
 
+:root {
+  color-scheme: light;
+  --bg-page: #fafaf9;
+  --bg-surface: #ffffff;
+  --bg-surface-hover: #f1f5f4;
+  --bg-code: #042f2e;
+  --bg-code-active: #ccfbf1;
+  --text-code: #fafaf9;
+  --text-code-active: #042f2e;
+  --text-code-accent: #fcd34d;
+  --bg-button-primary: #042f2e;
+  --bg-button-primary-hover: #115e59;
+  --text-button-primary: #fafaf9;
+  --text-primary: #042f2e;
+  --text-body: #334155;
+  --text-muted: #475569;
+  --text-accent: #115e59;
+  --text-link: #115e59;
+  --text-link-hover: #042f2e;
+  --border-subtle: rgba(19, 78, 74, 0.22);
+  --border-strong: #5f7d7a;
+  --border-code: rgba(255, 255, 255, 0.25);
+  --accent-amber: #fbbf24;
+  --focus-ring: #0f766e;
+  --focus-ring-code: #fcd34d;
+  --table-head-bg: #042f2e;
+  --table-head-text: #fafaf9;
+  --book-stroke: #042f2e;
+  --book-pages: #fafaf9;
+  --book-bottom: #99f6e4;
+  --book-middle: #fcd34d;
+  --book-top: #0f766e;
+  --book-symbol: #fafaf9;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg-page: #071e22;
+    --bg-surface: #0c2b30;
+    --bg-surface-hover: #133a40;
+    --bg-code: #041518;
+    --bg-code-active: #99f6e4;
+    --text-code: #f0fdfa;
+    --text-code-active: #042f2e;
+    --text-code-accent: #fcd34d;
+    --bg-button-primary: #5eead4;
+    --bg-button-primary-hover: #99f6e4;
+    --text-button-primary: #042f2e;
+    --text-primary: #f0fdfa;
+    --text-body: #cbd5e1;
+    --text-muted: #94a3b8;
+    --text-accent: #5eead4;
+    --text-link: #5eead4;
+    --text-link-hover: #99f6e4;
+    --border-subtle: rgba(153, 246, 228, 0.22);
+    --border-strong: #648b8e;
+    --border-code: rgba(153, 246, 228, 0.28);
+    --accent-amber: #fcd34d;
+    --focus-ring: #fcd34d;
+    --focus-ring-code: #fcd34d;
+    --table-head-bg: #134e4a;
+    --table-head-text: #f0fdfa;
+    --book-stroke: #e2f7f5;
+    --book-pages: #0c2b30;
+    --book-bottom: #115e59;
+    --book-middle: #f59e0b;
+    --book-top: #0d9488;
+    --book-symbol: #041518;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-page: #071e22;
+  --bg-surface: #0c2b30;
+  --bg-surface-hover: #133a40;
+  --bg-code: #041518;
+  --bg-code-active: #99f6e4;
+  --text-code: #f0fdfa;
+  --text-code-active: #042f2e;
+  --text-code-accent: #fcd34d;
+  --bg-button-primary: #5eead4;
+  --bg-button-primary-hover: #99f6e4;
+  --text-button-primary: #042f2e;
+  --text-primary: #f0fdfa;
+  --text-body: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-accent: #5eead4;
+  --text-link: #5eead4;
+  --text-link-hover: #99f6e4;
+  --border-subtle: rgba(153, 246, 228, 0.22);
+  --border-strong: #648b8e;
+  --border-code: rgba(153, 246, 228, 0.28);
+  --accent-amber: #fcd34d;
+  --focus-ring: #fcd34d;
+  --focus-ring-code: #fcd34d;
+  --table-head-bg: #134e4a;
+  --table-head-text: #f0fdfa;
+  --book-stroke: #e2f7f5;
+  --book-pages: #0c2b30;
+  --book-bottom: #115e59;
+  --book-middle: #f59e0b;
+  --book-top: #0d9488;
+  --book-symbol: #041518;
+}
+
+@theme inline {
+  --color-page: var(--bg-page);
+  --color-surface: var(--bg-surface);
+  --color-surface-hover: var(--bg-surface-hover);
+  --color-code-bg: var(--bg-code);
+  --color-code-text: var(--text-code);
+  --color-code-accent: var(--text-code-accent);
+  --color-code-active-bg: var(--bg-code-active);
+  --color-code-active-text: var(--text-code-active);
+  --color-btn-primary: var(--bg-button-primary);
+  --color-btn-primary-hover: var(--bg-button-primary-hover);
+  --color-btn-primary-text: var(--text-button-primary);
+  --color-ink: var(--text-primary);
+  --color-body: var(--text-body);
+  --color-muted: var(--text-muted);
+  --color-accent: var(--text-accent);
+  --color-link: var(--text-link);
+  --color-link-hover: var(--text-link-hover);
+  --color-line: var(--border-subtle);
+  --color-line-strong: var(--border-strong);
+  --color-line-code: var(--border-code);
+  --color-amber-accent: var(--accent-amber);
+  --color-focus: var(--focus-ring);
+  --color-focus-code: var(--focus-ring-code);
+  --color-table-head-bg: var(--table-head-bg);
+  --color-table-head-text: var(--table-head-text);
+}
+
 @layer base {
   a:focus-visible,
   button:focus-visible {
-    @apply rounded-sm outline-3 outline-offset-4 outline-teal-700;
+    @apply rounded-sm outline-3 outline-offset-4 outline-focus;
   }
+}
+
+.theme-icon-sun {
+  display: none;
+}
+
+.theme-icon-moon {
+  display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-icon-sun {
+    display: block;
+  }
+
+  :root:not([data-theme="light"]) .theme-icon-moon {
+    display: none;
+  }
+}
+
+:root[data-theme="dark"] .theme-icon-sun {
+  display: block;
+}
+
+:root[data-theme="dark"] .theme-icon-moon {
+  display: none;
 }

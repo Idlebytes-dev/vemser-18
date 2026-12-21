@@ -30,31 +30,35 @@ const sources = [
 
 export default function NextJsPage() {
   return (
-    <article className="mx-auto max-w-3xl py-12 leading-7 text-slate-700 sm:py-16">
-      <h1 className="text-balance text-4xl font-bold tracking-tight text-teal-950 sm:text-5xl">
+    <article className="mx-auto max-w-3xl py-12 leading-7 text-body sm:py-16">
+      <p className="font-mono text-sm font-semibold text-accent">
+        03 / Next.js
+      </p>
+      <h1 className="mt-4 text-balance text-4xl font-bold tracking-tight text-ink sm:text-5xl">
         Como o Next.js organiza{" "}
-        <span className="font-serif font-normal italic text-teal-800">
+        <span className="font-serif font-normal italic text-accent">
           rotas e interatividade?
         </span>
       </h1>
 
       <section className="mt-8">
-        <h2 className="text-2xl font-bold tracking-tight text-teal-950">
+        <h2 className="text-2xl font-bold tracking-tight text-ink">
           Qual arquivo atende cada URL?
         </h2>
         <p className="mt-2">
-          Este guia usa o <strong>App Router</strong>. Em <code>app/</code>, as
-          pastas correspondem aos segmentos da URL, e <code>page.tsx</code>{" "}
-          define a página de cada rota. No <strong>Pages Router</strong>, o
-          caminho do arquivo dentro de <code>pages/</code> define a URL, e{" "}
+          Este guia usa o <strong className="text-ink">App Router</strong>. Em{" "}
+          <code>app/</code>, as pastas correspondem aos segmentos da URL, e{" "}
+          <code>page.tsx</code> define a página de cada rota. No{" "}
+          <strong className="text-ink">Pages Router</strong>, o caminho do
+          arquivo dentro de <code>pages/</code> define a URL, e{" "}
           <code>index.tsx</code> representa a raiz da pasta.
         </p>
 
-        <table className="mt-4 w-full table-fixed border-collapse text-left text-sm leading-5">
+        <table className="mt-4 w-full table-fixed border-collapse border border-line-strong text-left text-sm leading-5">
           <caption className="sr-only">
             Arquivos equivalentes para cada URL nos dois roteadores
           </caption>
-          <thead className="bg-teal-950 text-stone-50">
+          <thead className="bg-table-head-bg text-table-head-text">
             <tr className="[&>th]:px-2 [&>th]:py-3 sm:[&>th]:px-4">
               <th scope="col" className="w-1/4 sm:w-1/5">
                 URL
@@ -63,17 +67,21 @@ export default function NextJsPage() {
               <th scope="col">Exemplo no Pages Router</th>
             </tr>
           </thead>
-          <tbody className="bg-white">
+          <tbody className="bg-surface">
             {routes.map(({ url, app, pages }) => (
               <tr
                 key={url}
-                className="border-b border-teal-900/20 [&>*]:px-2 [&>*]:py-3 sm:[&>*]:px-4"
+                className="border-b border-line [&>*]:px-2 [&>*]:py-3 sm:[&>*]:px-4"
               >
-                <th scope="row" className="font-semibold text-teal-950">
+                <th scope="row" className="font-semibold text-ink">
                   <code className="wrap-anywhere">{url}</code>
                 </th>
-                <td><code className="wrap-anywhere">{app}</code></td>
-                <td><code className="wrap-anywhere">{pages}</code></td>
+                <td>
+                  <code className="wrap-anywhere">{app}</code>
+                </td>
+                <td>
+                  <code className="wrap-anywhere">{pages}</code>
+                </td>
               </tr>
             ))}
           </tbody>
@@ -87,47 +95,50 @@ export default function NextJsPage() {
       </section>
 
       <section className="mt-10">
-        <h2 className="text-2xl font-bold tracking-tight text-teal-950">
+        <h2 className="text-2xl font-bold tracking-tight text-ink">
           Onde a interação acontece?
         </h2>
         <p className="mt-2">
-          Páginas e layouts do App Router são <strong>Server Components</strong>{" "}
-          por padrão. Em <code>app/typescript/page.tsx</code>, a página monta o
-          texto da lição e passa os trechos de código ao seletor nas props{" "}
-          <code>typescript</code> e <code>javascript</code>. Como são strings,
-          o React consegue serializá-las e enviá-las ao navegador.
+          Páginas e layouts do App Router são{" "}
+          <strong className="text-ink">Server Components</strong> por padrão. Em{" "}
+          <code>app/typescript/page.tsx</code>, a página monta o texto da lição
+          e passa os trechos de código ao seletor nas props{" "}
+          <code>typescript</code> e <code>javascript</code>. Como são strings, o
+          React consegue serializá-las e enviá-las ao navegador.
         </p>
         <p className="mt-4">
           A diretiva <code>{'"use client"'}</code> em{" "}
           <code className="wrap-anywhere">components/CodeToggle.tsx</code>{" "}
-          marca o seletor como um <strong>Client Component</strong>. É ali
-          que <code>useState</code> guarda a linguagem selecionada e{" "}
+          marca o seletor como um{" "}
+          <strong className="text-ink">Client Component</strong>. É ali que{" "}
+          <code>useState</code> guarda a linguagem selecionada e{" "}
           <code>onClick</code> atualiza a escolha quando um botão é acionado.
         </p>
         <p className="mt-4">
-          Ao abrir a lição de TypeScript diretamente, o HTML inicial já inclui
-          o seletor com TypeScript selecionado. Durante a <strong>hidratação</strong>,
-          o React conecta os eventos aos botões e usa as duas strings recebidas
-          para que o seletor possa alternar o trecho exibido no navegador.
+          Ao abrir a lição de TypeScript diretamente, o HTML inicial já inclui o
+          seletor com TypeScript selecionado. Durante a{" "}
+          <strong className="text-ink">hidratação</strong>, o React conecta os
+          eventos aos botões e usa as duas strings recebidas para que o seletor
+          possa alternar o trecho exibido no navegador.
         </p>
         <Link
           href="/typescript#demo-transpilacao"
-          className="mt-5 inline-block rounded-md bg-teal-950 px-4 py-2 font-semibold text-stone-50 underline-offset-4 hover:underline"
+          className="mt-5 inline-flex min-h-11 items-center rounded-md border border-transparent bg-btn-primary px-4 py-2 font-semibold text-btn-primary-text underline-offset-4 hover:bg-btn-primary-hover hover:underline"
         >
           Testar o seletor de TypeScript e JavaScript
         </Link>
       </section>
 
-      <section className="mt-10 border-t border-teal-900/20 pt-6">
-        <h2 className="text-xl font-bold text-teal-950">Fontes</h2>
-        <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-3 text-teal-800">
+      <section className="mt-10 border-t border-line pt-6">
+        <h2 className="text-xl font-bold text-ink">Fontes</h2>
+        <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-3 text-link">
           {sources.map(({ href, label }) => (
             <li key={href}>
               <a
                 href={href}
                 target="_blank"
                 rel="noopener"
-                className="underline underline-offset-4"
+                className="underline underline-offset-4 hover:text-link-hover"
               >
                 {label}
               </a>
