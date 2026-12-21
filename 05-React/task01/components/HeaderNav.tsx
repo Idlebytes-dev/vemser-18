@@ -3,6 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import {
+  HEADER_DISCLOSURE_EVENT,
+  notifyHeaderDisclosure,
+} from "@/lib/preferences";
 import type { Topic } from "@/lib/topics";
 
 type HeaderNavProps = {
@@ -39,6 +43,21 @@ export function HeaderNav({ topics }: HeaderNavProps) {
     };
     mediaQuery.addEventListener("change", handleViewportChange);
     return () => mediaQuery.removeEventListener("change", handleViewportChange);
+  }, []);
+
+  useEffect(() => {
+    const handleOtherDisclosure = (event: Event) => {
+      const detail = (event as CustomEvent<string>).detail;
+      if (detail !== "menu") {
+        setIsOpen(false);
+      }
+    };
+    window.addEventListener(HEADER_DISCLOSURE_EVENT, handleOtherDisclosure);
+    return () =>
+      window.removeEventListener(
+        HEADER_DISCLOSURE_EVENT,
+        handleOtherDisclosure,
+      );
   }, []);
 
   useEffect(() => {
@@ -82,7 +101,14 @@ export function HeaderNav({ topics }: HeaderNavProps) {
         aria-expanded={isOpen}
         aria-controls="navegacao-principal"
         aria-label={isOpen ? "Fechar menu de navegação" : "Abrir menu de navegação"}
-        onClick={() => setIsOpen((open) => !open)}
+        onClick={() => {
+          if (isOpen) {
+            setIsOpen(false);
+          } else {
+            notifyHeaderDisclosure("menu");
+            setIsOpen(true);
+          }
+        }}
         className="ml-auto inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-md border border-line-strong bg-surface text-ink hover:bg-surface-hover lg:hidden"
       >
         <svg

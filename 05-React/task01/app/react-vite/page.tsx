@@ -117,7 +117,7 @@ export default function ReactVitePage() {
       <p className="font-mono text-sm font-semibold text-accent">
         02 / React com Vite
       </p>
-      <h1 className="mt-4 text-balance text-4xl font-bold tracking-tight text-ink sm:text-5xl">
+      <h1 className="mt-4 wrap-break-word text-balance text-4xl font-bold tracking-tight text-ink sm:text-5xl">
         Como o React chega à tela{" "}
         <span className="font-serif font-normal italic text-accent">
           e escolhe uma página?
