@@ -1,22 +1,12 @@
 import type { Metadata } from "next";
 import { CodeToggle } from "@/components/CodeToggle";
+import { transpilationExample } from "@/lib/codeExamples";
 
 export const metadata: Metadata = {
   title: "De TypeScript para JavaScript | Guia de estudos",
   description:
     "Compare uma função antes e depois da transpilação e veja por que o cálculo continua igual sem as anotações de tipo.",
 };
-
-const typescript = `function dobrar(valor: number): number {
-    return valor * 2;
-}
-
-dobrar(3);`;
-
-const javascript = `function dobrar(valor) {
-    return valor * 2;
-}
-dobrar(3);`;
 
 export default function TypeScriptPage() {
   return (
@@ -49,7 +39,10 @@ export default function TypeScriptPage() {
         <p className="mt-2 mb-5">
           Alterne entre as linguagens e compare a primeira linha da função.
         </p>
-        <CodeToggle typescript={typescript} javascript={javascript} />
+        <CodeToggle
+          typescript={transpilationExample.typescript}
+          javascript={transpilationExample.javascript}
+        />
         <p className="mt-5">
           O primeiro <code>: number</code> indica o tipo do parâmetro{" "}
           <code>valor</code>. O segundo indica o tipo do retorno. Os dois
@@ -84,7 +77,7 @@ export default function TypeScriptPage() {
           </li>
           <li>
             <a
-              href={`https://www.typescriptlang.org/play?target=4&alwaysStrict=false#src=${encodeURIComponent(typescript)}`}
+              href={`https://www.typescriptlang.org/play?target=4&alwaysStrict=false#src=${encodeURIComponent(transpilationExample.typescript)}`}
               target="_blank"
               rel="noopener"
             >
