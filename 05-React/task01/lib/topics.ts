@@ -7,6 +7,7 @@ export type Topic = {
 export const topics: readonly Topic[] = [
   {
     title: "TypeScript",
+    href: "/typescript",
     description:
       "As anotações de tipo ajudam a detectar erros e desaparecem quando o código é convertido em JavaScript.",
   },
