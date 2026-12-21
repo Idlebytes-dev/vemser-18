@@ -336,16 +336,8 @@
 }
 
 :root[data-theme-transition="true"],
-:root[data-theme-transition="true"] body,
-:root[data-theme-transition="true"] header,
-:root[data-theme-transition="true"] footer,
-:root[data-theme-transition="true"] a,
-:root[data-theme-transition="true"] button,
-:root[data-theme-transition="true"] table,
-:root[data-theme-transition="true"] tbody,
-:root[data-theme-transition="true"] thead,
-:root[data-theme-transition="true"] pre,
-:root[data-theme-transition="true"] figure {
+:root[data-theme-transition="true"]
+  *:not([data-reveal]):not(.chapter-arrow):not(.chapter-arrow-back) {
   transition-property: background-color, color, border-color, fill, stroke;
   transition-duration: 200ms;
   transition-timing-function: ease-out;
@@ -373,6 +365,7 @@
   }
 }
 
+:root[data-motion="reduce"],
 :root[data-motion="reduce"] *,
 :root[data-motion="reduce"] *::before,
 :root[data-motion="reduce"] *::after {

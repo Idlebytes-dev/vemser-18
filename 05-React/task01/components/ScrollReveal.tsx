@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import {
   getReduceMotion,
   getSystemReducedMotion,
@@ -15,17 +15,28 @@ function isReducedMotionActive(): boolean {
   return getReduceMotion() || getSystemReducedMotion();
 }
 
+function resolveHashTarget(container: HTMLElement): HTMLElement | null {
+  const hashId = window.location.hash.slice(1);
+  if (!hashId) return null;
+  const target = document.getElementById(hashId);
+  if (!target || !container.contains(target)) return null;
+  return target;
+}
+
 export function ScrollReveal({ children }: ScrollRevealProps) {
   const containerRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const container = containerRef.current;
     if (!container) return;
+
+    if (isReducedMotionActive()) {
+      container.classList.remove("route-enter");
+    }
 
     const sections = Array.from(
       container.querySelectorAll<HTMLElement>("[data-reveal]"),
     );
-    if (sections.length === 0) return;
 
     const revealAll = () => {
       for (const el of sections) {
@@ -35,16 +46,29 @@ export function ScrollReveal({ children }: ScrollRevealProps) {
       }
     };
 
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
     if (
+      sections.length === 0 ||
       typeof IntersectionObserver === "undefined" ||
       isReducedMotionActive()
     ) {
       revealAll();
-      return;
+      const handleMotionOnly = () => {
+        if (isReducedMotionActive()) {
+          container.classList.remove("route-enter");
+        }
+      };
+      window.addEventListener(PREFERENCES_EVENT, handleMotionOnly);
+      motionQuery.addEventListener("change", handleMotionOnly);
+      return () => {
+        window.removeEventListener(PREFERENCES_EVENT, handleMotionOnly);
+        motionQuery.removeEventListener("change", handleMotionOnly);
+        container.classList.add("route-enter");
+      };
     }
 
-    const hashId = window.location.hash.slice(1);
-    const hashTarget = hashId ? document.getElementById(hashId) : null;
+    const hashTarget = resolveHashTarget(container);
     const hashBottom = hashTarget
       ? hashTarget.getBoundingClientRect().bottom
       : null;
@@ -72,25 +96,28 @@ export function ScrollReveal({ children }: ScrollRevealProps) {
       }
     }
 
-    if (pending.length === 0) return;
+    const observer =
+      pending.length > 0
+        ? new IntersectionObserver(
+            (entries) => {
+              for (const entry of entries) {
+                if (
+                  entry.isIntersecting ||
+                  entry.boundingClientRect.top < window.innerHeight
+                ) {
+                  entry.target.setAttribute("data-reveal-state", "visible");
+                  observer?.unobserve(entry.target);
+                }
+              }
+            },
+            { threshold: 0 },
+          )
+        : null;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (
-            entry.isIntersecting ||
-            entry.boundingClientRect.top < window.innerHeight
-          ) {
-            entry.target.setAttribute("data-reveal-state", "visible");
-            observer.unobserve(entry.target);
-          }
-        }
-      },
-      { threshold: 0.05 },
-    );
-
-    for (const el of pending) {
-      observer.observe(el);
+    if (observer) {
+      for (const el of pending) {
+        observer.observe(el);
+      }
     }
 
     const handleFocusIn = (event: FocusEvent) => {
@@ -101,20 +128,19 @@ export function ScrollReveal({ children }: ScrollRevealProps) {
       );
       if (section) {
         section.setAttribute("data-reveal-state", "visible");
-        observer.unobserve(section);
+        observer?.unobserve(section);
       }
     };
 
     const handleMotionOrHash = () => {
       if (isReducedMotionActive()) {
+        container.classList.remove("route-enter");
         revealAll();
-        observer.disconnect();
+        observer?.disconnect();
         return;
       }
 
-      const currentHashId = window.location.hash.slice(1);
-      if (!currentHashId) return;
-      const target = document.getElementById(currentHashId);
+      const target = resolveHashTarget(container);
       if (!target) return;
 
       for (const el of pending) {
@@ -124,28 +150,42 @@ export function ScrollReveal({ children }: ScrollRevealProps) {
           el.getBoundingClientRect().top <= target.getBoundingClientRect().bottom
         ) {
           el.setAttribute("data-reveal-state", "visible");
-          observer.unobserve(el);
+          observer?.unobserve(el);
         }
       }
     };
 
-    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     container.addEventListener("focusin", handleFocusIn);
     window.addEventListener("hashchange", handleMotionOrHash);
     window.addEventListener(PREFERENCES_EVENT, handleMotionOrHash);
     motionQuery.addEventListener("change", handleMotionOrHash);
 
     return () => {
-      observer.disconnect();
+      observer?.disconnect();
       container.removeEventListener("focusin", handleFocusIn);
       window.removeEventListener("hashchange", handleMotionOrHash);
       window.removeEventListener(PREFERENCES_EVENT, handleMotionOrHash);
       motionQuery.removeEventListener("change", handleMotionOrHash);
+      // Clear pending hidden state so Activity revisits / Back navigation never flash hidden.
+      for (const el of pending) {
+        if (el.getAttribute("data-reveal-state") === "pending") {
+          el.removeAttribute("data-reveal-state");
+        }
+      }
+      container.classList.add("route-enter");
     };
   }, []);
 
   return (
-    <div ref={containerRef} className="route-enter">
+    <div
+      ref={containerRef}
+      className="route-enter"
+      onAnimationEnd={(event) => {
+        if (event.target === event.currentTarget) {
+          event.currentTarget.classList.remove("route-enter");
+        }
+      }}
+    >
       {children}
     </div>
   );
